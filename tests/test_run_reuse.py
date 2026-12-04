@@ -43,3 +43,15 @@ def test_solver_failure_is_not_recorded_as_success(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError):
         study.solve("clean")
     assert not (run / "execution.json").exists()
+
+
+def test_restart_seed_is_an_input_and_invalidates_reuse(tmp_path, monkeypatch):
+    run, _ = fake_run(tmp_path, monkeypatch)
+    seed = run / "seed_flow.csv"
+    seed.write_text("first restart state")
+    study.solve("clean")
+    study.solve("clean")
+    assert (run / "count").read_text() == "1"
+    seed.write_text("different restart state")
+    study.solve("clean")
+    assert (run / "count").read_text() == "2"

@@ -1,5 +1,6 @@
 """Analyze SU2 pilot outputs; a successful process exit is not convergence."""
 from pathlib import Path
+import argparse
 import csv
 import hashlib
 import json
@@ -53,6 +54,8 @@ def wall_polygon(path):
 def case_result(name, c):
     run = ROOT / "runs" / name
     metadata = json.loads((run / "metadata.json").read_text())
+    if "minimum_scaled_jacobian" in metadata:
+        metadata["min_sicn"] = metadata.pop("minimum_scaled_jacobian")
     recorded = metadata["settings"]
     for key in ("chord_m", "density_kg_m3", "speed_m_s", "alpha_deg", "viscosity_Pa_s"):
         if recorded[key] != c[key]:
@@ -113,24 +116,34 @@ def case_result(name, c):
         "maximum_surface_mapping_distance_m": float(np.max(distance)),
         "surface_mapping_tolerance_m": mapping_tolerance,
         "execution_receipt_present": receipt_path.exists(),
-        "mesh": json.loads((run / "metadata.json").read_text()),
+        "mesh": metadata,
         "input_sha256": {f: hashlib.sha256((run / f).read_bytes()).hexdigest()
                          for f in ("config.cfg", "mesh.su2")},
     }
     return summary, m, p, cp, history
 
 
-def main():
+def main(settled=False):
     c = json.loads((ROOT / "config/study.json").read_text())
     names = [name for name in c["cases"] if (ROOT / f"runs/{name}/flow.vtk").is_file()]
+    if settled:
+        names = [f"settled_{name}" for name in c["cases"]]
+        if not all((ROOT / "runs" / name / "flow.vtk").is_file() for name in names):
+            raise ValueError("Complete the fixed-CFL continuation for all four cases first")
     if not names:
         raise ValueError("No completed solver output")
     results = {n: case_result(n, c) for n in names}
     summary = {n: r[0] for n, r in results.items()}
     (ROOT / "results/pilot_conditions.toml").write_text(
-        f"alpha_deg = {c['alpha_deg']}\nchord_m = {c['chord_m']}\nspeed_m_s = {c['speed_m_s']}\n")
+        f"alpha_deg = {c['alpha_deg']}\nchord_m = {c['chord_m']}\nspeed_m_s = {c['speed_m_s']}\n"
+        f"case_names = {json.dumps(names)}\n")
     (ROOT / "results/pilot_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     nrows = (len(names) + 1) // 2
+    cp_min = min(float(np.min(r[3])) for r in results.values())
+    cp_max = max(float(np.max(r[3])) for r in results.values())
+    cp_padding = .04 * (cp_max - cp_min)
+    speed_limit = math.ceil(10 * max(float(np.max(np.linalg.norm(r[1].point_data["Velocity"][:, :2], axis=1)))
+                                    for r in results.values())) / 10
     fig, axes = plt.subplots(nrows, 2, figsize=(12, 3.7*nrows), squeeze=False)
     up, lo = source_points()
     for ax, name in zip(axes.flat, names):
@@ -139,9 +152,11 @@ def main():
         for mask, label in ((p[:, 1] >= mid, "upper"), (p[:, 1] < mid, "lower")):
             order = np.argsort(p[mask, 0])
             ax.plot(p[mask, 0][order], cp[mask][order], label=label, lw=1.1)
-        tag = "screened pilot" if summary[name]["pilot_checks_passed"] else "unconverged pilot"
-        ax.set(xlabel="x/c", ylabel="Cp", title=f"{name}: pressure ({tag})")
+        tag = "pilot checks passed" if summary[name]["pilot_checks_passed"] else "unconverged pilot"
+        label = name.removeprefix("settled_")
+        ax.set(xlabel="x/c", ylabel="Cp", title=f"{label}: pressure ({tag})")
         ax.invert_yaxis()
+        ax.set_ylim(cp_max + cp_padding, cp_min - cp_padding)
         ax.legend(fontsize=8)
     for ax in list(axes.flat)[len(names):]:
         ax.set_visible(False)
@@ -162,11 +177,12 @@ def main():
         velocity = np.asarray(m.point_data["Velocity"])
         # INITIAL_VALUES exports velocity divided by the initial freestream speed.
         speed = np.linalg.norm(velocity[:, :2], axis=1)
-        h = ax.tripcolor(tri, speed, shading="gouraud", vmin=0., vmax=1.8, cmap="viridis", rasterized=True)
+        h = ax.tripcolor(tri, speed, shading="gouraud", vmin=0., vmax=speed_limit, cmap="viridis", rasterized=True)
         ax.fill(p[:, 0], p[:, 1], color="black")
-        tag = "screened pilot" if summary[name]["pilot_checks_passed"] else "unconverged pilot"
+        tag = "pilot checks passed" if summary[name]["pilot_checks_passed"] else "unconverged pilot"
+        label = name.removeprefix("settled_")
         ax.set(xlim=(-.12, 1.35), ylim=(-.22, .32), xlabel="x/c", ylabel="y/c",
-               title=f"{name}: speed / Uinf ({tag})", aspect="equal")
+               title=f"{label}: speed / Uinf ({tag})", aspect="equal")
         fig.colorbar(h, ax=ax, label="|u|/Uinf", shrink=.75)
     for ax in list(axes.flat)[len(names):]:
         ax.set_visible(False)
@@ -176,10 +192,12 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     for name in names:
         hist = results[name][4]
-        axes[0].plot([h["Inner_Iter"] for h in hist], [h["CL"] for h in hist], label=name)
-        axes[1].plot([h["Inner_Iter"] for h in hist], [h["rms[P]"] for h in hist], label=name)
-    axes[0].set(xlabel="Iteration", ylabel="CL (total)", title="Force history")
-    axes[1].set(xlabel="Iteration", ylabel="log10 RMS pressure residual", title="Residual history")
+        label = name.removeprefix("settled_")
+        axes[0].plot([h["Inner_Iter"] for h in hist], [h["CL"] for h in hist], label=label)
+        axes[1].plot([h["Inner_Iter"] for h in hist], [h["rms[P]"] for h in hist], label=label)
+    step_label = "Fixed-CFL continuation iteration" if settled else "Iteration"
+    axes[0].set(xlabel=step_label, ylabel="CL (total)", title="Force history")
+    axes[1].set(xlabel=step_label, ylabel="log10 RMS pressure residual", title="Residual history")
     axes[0].legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(ROOT / "results/pilot_convergence.png", dpi=160)
@@ -190,4 +208,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--settled", action="store_true", help="Analyze all four fixed-CFL continuations")
+    main(parser.parse_args().settled)

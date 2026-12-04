@@ -2,7 +2,7 @@ using ClarkYIcing, DelimitedFiles, TOML
 root = dirname(@__DIR__)
 report = Dict{String,Any}()
 conditions = TOML.parsefile(joinpath(root, "results", "pilot_conditions.toml"))
-for name in ("clean", "leading", "front", "middle")
+for name in get(conditions, "case_names", ["clean", "leading", "front", "middle"])
     path = joinpath(root, "results", "surface_$(name).csv")
     isfile(path) || continue
     values = readdlm(path, ',', Float64; skipstart=1)

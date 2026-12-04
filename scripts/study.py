@@ -126,7 +126,7 @@ def prepare(name, iterations=None):
             raise RuntimeError("Invalid or inverted mesh elements")
         gmsh.write(str(run / "mesh.su2"))
         metadata.update(nodes=len(gmsh.model.mesh.getNodes()[0]), elements=len(elements),
-                        minimum_scaled_jacobian=float(np.min(quality)), chord_m=chord)
+                        min_sicn=float(np.min(quality)), chord_m=chord)
     finally:
         gmsh.finalize()
     alpha = math.radians(c["alpha_deg"])
@@ -194,14 +194,17 @@ SCREEN_WRT_FREQ_INNER= 100
     metadata["prepared_input_hashes"] = {
         f: hashlib.sha256((run / f).read_bytes()).hexdigest() for f in ("config.cfg", "mesh.su2")}
     metadata_path.write_text(json.dumps(metadata, indent=2) + "\n")
-    print(name, json.dumps({k: metadata[k] for k in ("nodes", "elements", "minimum_scaled_jacobian", "reynolds")}))
+    print(name, json.dumps({k: metadata[k] for k in ("nodes", "elements", "min_sicn", "reynolds")}))
 
 
 def solve(name):
     c = settings()
     solver = Path(os.environ.get("SU2_CFD", ROOT / ".tools/su2/bin/SU2_CFD"))
     run = ROOT / "runs" / name
-    inputs = {f: hashlib.sha256((run / f).read_bytes()).hexdigest() for f in ("config.cfg", "mesh.su2")}
+    input_files = ["config.cfg", "mesh.su2"]
+    if (run / "seed_flow.csv").exists():
+        input_files.append("seed_flow.csv")
+    inputs = {f: hashlib.sha256((run / f).read_bytes()).hexdigest() for f in input_files}
     solver_hash = hashlib.sha256(solver.read_bytes()).hexdigest()
     receipt = run / "execution.json"
     if receipt.exists():
@@ -212,14 +215,18 @@ def solve(name):
         ):
             print(f"{name}: matching completed run retained; check convergence separately")
             return
+    receipt.unlink(missing_ok=True)
     with (run / "solver.log").open("w") as log:
         result = subprocess.run([str(solver), "-t", str(c["threads"]), "config.cfg"],
                                 cwd=run, stdout=log, stderr=subprocess.STDOUT)
     if result.returncode:
         raise RuntimeError(f"SU2 failed ({result.returncode}); inspect {run}/solver.log")
+    output_files = ["flow.vtk", "history.csv"]
+    if (run / "restart_flow.csv").exists():
+        output_files.append("restart_flow.csv")
     receipt.write_text(json.dumps({"inputs": inputs, "solver_sha256": solver_hash,
         "outputs": {f: hashlib.sha256((run / f).read_bytes()).hexdigest()
-                    for f in ("flow.vtk", "history.csv")}}, indent=2) + "\n")
+                    for f in output_files}}, indent=2) + "\n")
     print(f"{name}: SU2 exited successfully; convergence must be checked separately")
 
 

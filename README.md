@@ -39,18 +39,22 @@ source scripts/env.sh
 for case_name in clean leading front middle; do
   python scripts/study.py prepare --case "$case_name"
   python scripts/study.py solve --case "$case_name"
+  python scripts/settle.py --case "$case_name"
 done
-python scripts/analyze.py
+python scripts/analyze.py --settled
 julia +1.13.0 --project=. scripts/analyze_surface.jl
 ```
 
 生の格子・ソルバ出力は`runs/`，小容量の診断・表面Cp・図は`results/`に保存する．再解析・再作図は最後の2コマンドで行う．入力設定と格子のhash，収束判定，力の変動幅，壁面y+を`pilot_summary.json`に記録する．圧力CSVは無次元座標・Cp，図中の速度は主流速度に対する比である．
+
+最初に適応CFLで5000反復し，その保存場を初期値としてCFL=5の一定値で最大600反復する．後段は`runs/settled_*`に保存し，親の格子・反復履歴・再開場のhashも記録する．前段だけの診断には`python scripts/analyze.py`を使う．
 
 同じ入力・ソルバ・出力のhashがそろう完了計算は再利用する．別の条件，壊れた出力，ソルバ失敗を完了計算として再利用しない．解析時にも実行記録を照合し，新しい入力と古い出力の組合せを拒否する．初期試行には導入前の記録があり，実行記録の有無を診断に明記する．
 
 `pilot_checks_passed`がfalseなら，収束した結果として位置間の順位を決めない．trueでも本番の結論には格子・領域依存性と実験照合を追加する．
 
 - [問い・式・境界・数値条件と判定](docs/method.md)
+- [今回の到達点と次の検証](docs/progress.md)
 - [出典・参照元と利用条件](docs/sources.md)
 - [AI提案と確認方法](docs/ai_decisions.md)
 - [形状の比較](results/geometry_comparison.png)

@@ -1,24 +1,25 @@
 {
-  "clean": {
-    "status": "pilot checks NOT passed; do not use as a converged comparison",
-    "pilot_checks_passed": false,
-    "iterations": 850,
-    "cl_total_SU2": 0.8363481123,
-    "cd_total_SU2": 0.01962005897,
-    "cl_pressure_polygon": 0.8354760169131115,
-    "cd_pressure_polygon": 0.009068247139823377,
-    "cl_range_last_100": 0.0010561180000000503,
-    "cd_range_last_100": 0.00021587300000000184,
-    "maximum_wall_yplus": 2.131782,
+  "settled_clean": {
+    "status": "pilot checks passed; grid convergence and experiment validation still required",
+    "pilot_checks_passed": true,
+    "iterations": 600,
+    "cl_total_SU2": 0.8307352578,
+    "cd_total_SU2": 0.02045008782,
+    "cl_pressure_polygon": 0.8297994819832618,
+    "cd_pressure_polygon": 0.009995605822711313,
+    "cl_range_last_100": 1.2808399999952869e-05,
+    "cd_range_last_100": 7.367630000001263e-06,
+    "maximum_wall_yplus": 1.055021,
     "residuals": {
-      "rms[P]": -9.004766036,
-      "rms[U]": -8.233489974,
-      "rms[V]": -8.501766902,
-      "rms[nu]": -12.59014634
+      "rms[P]": -10.33643726,
+      "rms[U]": -9.578790424,
+      "rms[V]": -9.696074855,
+      "rms[nu]": -14.09166338
     },
     "output_coordinate_type": "float64",
     "maximum_surface_mapping_distance_m": 4.957306786697661e-08,
     "surface_mapping_tolerance_m": 5.125436566771653e-08,
+    "execution_receipt_present": true,
     "mesh": {
       "center_x_c": null,
       "halfwidth_arc_c": 0.0,
@@ -26,9 +27,8 @@
       "base_area_c2": 0.08097243042329441,
       "added_area_c2": 0.0,
       "source_sha256": "bd1822f02d71bf66357774ec58279ff26f75f911414cded2fb34cafd15935f13",
-      "nodes": 35957,
-      "elements": 62313,
-      "minimum_scaled_jacobian": 0.03925565921428182,
+      "nodes": 38204,
+      "elements": 64668,
       "chord_m": 0.1502,
       "reynolds": 157688.76624657534,
       "settings": {
@@ -44,7 +44,15 @@
         "ice_added_area_c2": 0.0002,
         "ice_halfwidth_arc_c": 0.025,
         "farfield_radius_c": 20.0,
-        "solver_iterations": 2000,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
         "threads": 2,
         "cases": {
           "clean": null,
@@ -53,33 +61,52 @@
           "middle": 0.3
         }
       },
-      "status": "prepared; not a validation result"
+      "status": "fixed-CFL continuation prepared; convergence unchecked",
+      "continuation": {
+        "parent_case": "clean",
+        "parent_sha256": {
+          "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+          "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+          "restart_flow.csv": "1438537ca82873c957f76e68468740b03ac6098d0d3fdf26051e47bf1b786a2e",
+          "history.csv": "83b2fdb305f25cef82cfe53ba1bc0a1df1b194e6bd9e105cd9a373e92716fc19"
+        },
+        "fixed_cfl": 5.0,
+        "maximum_iterations": 600
+      },
+      "preparation_fingerprint": "704bd3a63f022530f4ad91c22876c2fce708ed757b6d07d5cecdf737f383b6bd",
+      "prepared_input_hashes": {
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+        "seed_flow.csv": "1438537ca82873c957f76e68468740b03ac6098d0d3fdf26051e47bf1b786a2e"
+      },
+      "min_sicn": 0.019791503721076725
     },
     "input_sha256": {
-      "config.cfg": "4de77493584f84f675356fb46084df33afe29a1768f6050f7fd109e59572a0c1",
-      "mesh.su2": "d1546a823c0084de55ba99c5396e2509cf0f2e7abd079c3b15eb22d020923c24"
+      "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+      "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7"
     }
   },
-  "leading": {
-    "status": "pilot checks NOT passed; do not use as a converged comparison",
-    "pilot_checks_passed": false,
-    "iterations": 1779,
-    "cl_total_SU2": 0.8053782079,
-    "cd_total_SU2": 0.02869658222,
-    "cl_pressure_polygon": 0.8046816954758733,
-    "cd_pressure_polygon": 0.020828304825866374,
-    "cl_range_last_100": 0.000894331399999948,
-    "cd_range_last_100": 2.0773159999997598e-05,
-    "maximum_wall_yplus": 2.583748,
+  "settled_leading": {
+    "status": "pilot checks passed; grid convergence and experiment validation still required",
+    "pilot_checks_passed": true,
+    "iterations": 600,
+    "cl_total_SU2": 0.7869775144,
+    "cd_total_SU2": 0.02906167997,
+    "cl_pressure_polygon": 0.7862048880457474,
+    "cd_pressure_polygon": 0.021480787423761777,
+    "cl_range_last_100": 7.792260000005768e-05,
+    "cd_range_last_100": 4.802170000001854e-06,
+    "maximum_wall_yplus": 1.324345,
     "residuals": {
-      "rms[P]": -9.001657178,
-      "rms[U]": -7.780726284,
-      "rms[V]": -8.047153819,
-      "rms[nu]": -12.02191469
+      "rms[P]": -10.30061287,
+      "rms[U]": -9.074477933,
+      "rms[V]": -9.285925652,
+      "rms[nu]": -13.38728943
     },
     "output_coordinate_type": "float64",
     "maximum_surface_mapping_distance_m": 4.957306786697661e-08,
     "surface_mapping_tolerance_m": 5.125436566771653e-08,
+    "execution_receipt_present": true,
     "mesh": {
       "center_x_c": 0.02,
       "halfwidth_arc_c": 0.025,
@@ -87,9 +114,8 @@
       "base_area_c2": 0.0809724911298405,
       "added_area_c2": 0.00019999999999999185,
       "source_sha256": "bd1822f02d71bf66357774ec58279ff26f75f911414cded2fb34cafd15935f13",
-      "nodes": 36015,
-      "elements": 62234,
-      "minimum_scaled_jacobian": 0.03925114183593038,
+      "nodes": 38549,
+      "elements": 65154,
       "chord_m": 0.1502,
       "reynolds": 157688.76624657534,
       "settings": {
@@ -105,7 +131,15 @@
         "ice_added_area_c2": 0.0002,
         "ice_halfwidth_arc_c": 0.025,
         "farfield_radius_c": 20.0,
-        "solver_iterations": 2000,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
         "threads": 2,
         "cases": {
           "clean": null,
@@ -114,33 +148,52 @@
           "middle": 0.3
         }
       },
-      "status": "prepared; not a validation result"
+      "status": "fixed-CFL continuation prepared; convergence unchecked",
+      "continuation": {
+        "parent_case": "leading",
+        "parent_sha256": {
+          "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+          "mesh.su2": "6d7858c3650b856e733d6584033689e4b076b43d2546a1309dc1786cce992fad",
+          "restart_flow.csv": "b0e24b4b40e7d4d59c167a090ced80b13bf7dce9110ff38382c2be4609f5b52d",
+          "history.csv": "95da5bd42bdd7469bc15f9f4634bca8763619eb3d06d35a015274eb6d1e5e195"
+        },
+        "fixed_cfl": 5.0,
+        "maximum_iterations": 600
+      },
+      "preparation_fingerprint": "e2b960f7532f8d2ea77d38b6cb74d4d625e0febe810b4bd1812b2a7c102371d7",
+      "prepared_input_hashes": {
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "mesh.su2": "6d7858c3650b856e733d6584033689e4b076b43d2546a1309dc1786cce992fad",
+        "seed_flow.csv": "b0e24b4b40e7d4d59c167a090ced80b13bf7dce9110ff38382c2be4609f5b52d"
+      },
+      "min_sicn": 0.01978920612792082
     },
     "input_sha256": {
-      "config.cfg": "4de77493584f84f675356fb46084df33afe29a1768f6050f7fd109e59572a0c1",
-      "mesh.su2": "3279029a4896da981420f1a7777015740e20c7d8cac928de98c94d41036c4235"
+      "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+      "mesh.su2": "6d7858c3650b856e733d6584033689e4b076b43d2546a1309dc1786cce992fad"
     }
   },
-  "front": {
-    "status": "pilot checks NOT passed; do not use as a converged comparison",
-    "pilot_checks_passed": false,
-    "iterations": 1634,
-    "cl_total_SU2": 0.7630003388,
-    "cd_total_SU2": 0.03231897429,
-    "cl_pressure_polygon": 0.7620172403421334,
-    "cd_pressure_polygon": 0.025498674217731727,
-    "cl_range_last_100": 0.002761468300000014,
-    "cd_range_last_100": 0.00011748127999999802,
-    "maximum_wall_yplus": 2.37852,
+  "settled_front": {
+    "status": "pilot checks passed; grid convergence and experiment validation still required",
+    "pilot_checks_passed": true,
+    "iterations": 600,
+    "cl_total_SU2": 0.7534656799,
+    "cd_total_SU2": 0.03358533925,
+    "cl_pressure_polygon": 0.7524464938182295,
+    "cd_pressure_polygon": 0.02676618919046444,
+    "cl_range_last_100": 6.790030000003444e-05,
+    "cd_range_last_100": 6.761010000001788e-06,
+    "maximum_wall_yplus": 1.221397,
     "residuals": {
-      "rms[P]": -9.016968172,
-      "rms[U]": -7.852712989,
-      "rms[V]": -8.121732952,
-      "rms[nu]": -12.03863005
+      "rms[P]": -10.2553573,
+      "rms[U]": -9.255711284,
+      "rms[V]": -9.449413293,
+      "rms[nu]": -13.52172937
     },
     "output_coordinate_type": "float64",
     "maximum_surface_mapping_distance_m": 4.9875702856645025e-08,
     "surface_mapping_tolerance_m": 5.125436566771653e-08,
+    "execution_receipt_present": true,
     "mesh": {
       "center_x_c": 0.1,
       "halfwidth_arc_c": 0.025,
@@ -148,9 +201,8 @@
       "base_area_c2": 0.08097248679484008,
       "added_area_c2": 0.00019999999999999185,
       "source_sha256": "bd1822f02d71bf66357774ec58279ff26f75f911414cded2fb34cafd15935f13",
-      "nodes": 36168,
-      "elements": 62551,
-      "minimum_scaled_jacobian": 0.039237660623451145,
+      "nodes": 38395,
+      "elements": 64860,
       "chord_m": 0.1502,
       "reynolds": 157688.76624657534,
       "settings": {
@@ -166,7 +218,15 @@
         "ice_added_area_c2": 0.0002,
         "ice_halfwidth_arc_c": 0.025,
         "farfield_radius_c": 20.0,
-        "solver_iterations": 2000,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
         "threads": 2,
         "cases": {
           "clean": null,
@@ -175,33 +235,52 @@
           "middle": 0.3
         }
       },
-      "status": "prepared; not a validation result"
+      "status": "fixed-CFL continuation prepared; convergence unchecked",
+      "preparation_fingerprint": "627b2cc6813bb32e9bce627fee73a0f20d5cff108633ab244d213f6a08901224",
+      "prepared_input_hashes": {
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+        "seed_flow.csv": "4e83a8176e188862096cc38a6a0b18f602260469c447ca5f6324d70c0e321ad0"
+      },
+      "continuation": {
+        "parent_case": "front",
+        "parent_sha256": {
+          "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+          "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+          "restart_flow.csv": "4e83a8176e188862096cc38a6a0b18f602260469c447ca5f6324d70c0e321ad0",
+          "history.csv": "629574969ed3c1de662b80696f2fd24df4c3db2b7bb8dc453a9f90bc45f248cd"
+        },
+        "fixed_cfl": 5.0,
+        "maximum_iterations": 600
+      },
+      "min_sicn": 0.019782349450032943
     },
     "input_sha256": {
-      "config.cfg": "4de77493584f84f675356fb46084df33afe29a1768f6050f7fd109e59572a0c1",
-      "mesh.su2": "2d935f785fa5d0bc7392f09e9c7c98b32b02a5d350ad0c23f4f8b881c530f395"
+      "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+      "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae"
     }
   },
-  "middle": {
-    "status": "pilot checks NOT passed; do not use as a converged comparison",
-    "pilot_checks_passed": false,
-    "iterations": 998,
-    "cl_total_SU2": 0.7713137545,
-    "cd_total_SU2": 0.02943280409,
-    "cl_pressure_polygon": 0.7700276003387017,
-    "cd_pressure_polygon": 0.021383864642811508,
-    "cl_range_last_100": 0.004728848400000096,
-    "cd_range_last_100": 0.00015765716000000138,
-    "maximum_wall_yplus": 2.048359,
+  "settled_middle": {
+    "status": "pilot checks passed; grid convergence and experiment validation still required",
+    "pilot_checks_passed": true,
+    "iterations": 600,
+    "cl_total_SU2": 0.76108443,
+    "cd_total_SU2": 0.03066761435,
+    "cl_pressure_polygon": 0.7597714371449888,
+    "cd_pressure_polygon": 0.022539566306022676,
+    "cl_range_last_100": 6.508999999998988e-05,
+    "cd_range_last_100": 4.233310000000684e-06,
+    "maximum_wall_yplus": 1.020778,
     "residuals": {
-      "rms[P]": -9.000683239,
-      "rms[U]": -7.912734619,
-      "rms[V]": -8.179195067,
-      "rms[nu]": -12.11277376
+      "rms[P]": -10.25493482,
+      "rms[U]": -9.212889547,
+      "rms[V]": -9.448870758,
+      "rms[nu]": -13.42689399
     },
     "output_coordinate_type": "float64",
     "maximum_surface_mapping_distance_m": 4.957306786697661e-08,
     "surface_mapping_tolerance_m": 5.125436566771653e-08,
+    "execution_receipt_present": true,
     "mesh": {
       "center_x_c": 0.3,
       "halfwidth_arc_c": 0.025,
@@ -209,9 +288,8 @@
       "base_area_c2": 0.08097245871550139,
       "added_area_c2": 0.00020000000000000573,
       "source_sha256": "bd1822f02d71bf66357774ec58279ff26f75f911414cded2fb34cafd15935f13",
-      "nodes": 35653,
-      "elements": 61521,
-      "minimum_scaled_jacobian": 0.039235745789452485,
+      "nodes": 38528,
+      "elements": 65126,
       "chord_m": 0.1502,
       "reynolds": 157688.76624657534,
       "settings": {
@@ -227,7 +305,15 @@
         "ice_added_area_c2": 0.0002,
         "ice_halfwidth_arc_c": 0.025,
         "farfield_radius_c": 20.0,
-        "solver_iterations": 2000,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
         "threads": 2,
         "cases": {
           "clean": null,
@@ -236,11 +322,29 @@
           "middle": 0.3
         }
       },
-      "status": "prepared; not a validation result"
+      "status": "fixed-CFL continuation prepared; convergence unchecked",
+      "preparation_fingerprint": "02ae019ba7450e8eec7ea388f63b8246ccea723766fa3533bcc44ad5f677a1b8",
+      "prepared_input_hashes": {
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "mesh.su2": "c489280d58db8d67eae46e2053daa0f25493c3feb5a55e20afc0647dc7194900",
+        "seed_flow.csv": "a8c1ac22df2b0f2efa330705a59a47393f05f9a744f8676fe9161ab9d0339841"
+      },
+      "continuation": {
+        "parent_case": "middle",
+        "parent_sha256": {
+          "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+          "mesh.su2": "c489280d58db8d67eae46e2053daa0f25493c3feb5a55e20afc0647dc7194900",
+          "restart_flow.csv": "a8c1ac22df2b0f2efa330705a59a47393f05f9a744f8676fe9161ab9d0339841",
+          "history.csv": "ce8ca8e5993f2431c92a9b14f81879b5edbff3acf6b335838d49cffb5941c318"
+        },
+        "fixed_cfl": 5.0,
+        "maximum_iterations": 600
+      },
+      "min_sicn": 0.01978137555009543
     },
     "input_sha256": {
-      "config.cfg": "4de77493584f84f675356fb46084df33afe29a1768f6050f7fd109e59572a0c1",
-      "mesh.su2": "077c0b88243b8c9a6f9d8416420530b8accf030467e51c94efdd9ba45684f074"
+      "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+      "mesh.su2": "c489280d58db8d67eae46e2053daa0f25493c3feb5a55e20afc0647dc7194900"
     }
   }
 }
