@@ -52,10 +52,21 @@ def wall_polygon(path):
 
 def case_result(name, c):
     run = ROOT / "runs" / name
-    recorded = json.loads((run / "metadata.json").read_text())["settings"]
+    metadata = json.loads((run / "metadata.json").read_text())
+    recorded = metadata["settings"]
     for key in ("chord_m", "density_kg_m3", "speed_m_s", "alpha_deg", "viscosity_Pa_s"):
         if recorded[key] != c[key]:
             raise ValueError(f"{name}: saved {key} differs from current conditions")
+    receipt_path = run / "execution.json"
+    if receipt_path.exists():
+        receipt = json.loads(receipt_path.read_text())
+        for group in ("inputs", "outputs"):
+            for filename, expected in receipt[group].items():
+                path = run / filename
+                if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                    raise ValueError(f"{name}: saved output provenance mismatch: {filename}")
+    elif "preparation_fingerprint" in metadata:
+        raise ValueError(f"{name}: completed execution receipt missing; run the solver first")
     m = meshio.read(run / "flow.vtk")
     p = wall_polygon(run / "mesh.su2")
     distance, indices = cKDTree(m.points[:, :2]).query(p)
@@ -101,6 +112,7 @@ def case_result(name, c):
         "output_coordinate_type": str(m.points.dtype),
         "maximum_surface_mapping_distance_m": float(np.max(distance)),
         "surface_mapping_tolerance_m": mapping_tolerance,
+        "execution_receipt_present": receipt_path.exists(),
         "mesh": json.loads((run / "metadata.json").read_text()),
         "input_sha256": {f: hashlib.sha256((run / f).read_bytes()).hexdigest()
                          for f in ("config.cfg", "mesh.su2")},
@@ -127,7 +139,8 @@ def main():
         for mask, label in ((p[:, 1] >= mid, "upper"), (p[:, 1] < mid, "lower")):
             order = np.argsort(p[mask, 0])
             ax.plot(p[mask, 0][order], cp[mask][order], label=label, lw=1.1)
-        ax.set(xlabel="x/c", ylabel="Cp", title=f"{name}: pressure (pilot)")
+        tag = "screened pilot" if summary[name]["pilot_checks_passed"] else "unconverged pilot"
+        ax.set(xlabel="x/c", ylabel="Cp", title=f"{name}: pressure ({tag})")
         ax.invert_yaxis()
         ax.legend(fontsize=8)
     for ax in list(axes.flat)[len(names):]:
@@ -151,8 +164,9 @@ def main():
         speed = np.linalg.norm(velocity[:, :2], axis=1)
         h = ax.tripcolor(tri, speed, shading="gouraud", vmin=0., vmax=1.8, cmap="viridis", rasterized=True)
         ax.fill(p[:, 0], p[:, 1], color="black")
+        tag = "screened pilot" if summary[name]["pilot_checks_passed"] else "unconverged pilot"
         ax.set(xlim=(-.12, 1.35), ylim=(-.22, .32), xlabel="x/c", ylabel="y/c",
-               title=f"{name}: speed / Uinf (pilot)", aspect="equal")
+               title=f"{name}: speed / Uinf ({tag})", aspect="equal")
         fig.colorbar(h, ax=ax, label="|u|/Uinf", shrink=.75)
     for ax in list(axes.flat)[len(names):]:
         ax.set_visible(False)

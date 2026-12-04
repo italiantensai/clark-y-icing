@@ -7,6 +7,8 @@ import math
 import os
 import subprocess
 import sys
+import hashlib
+import fcntl
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +59,18 @@ def prepare(name, iterations=None):
     chord = c["chord_m"]
     run = ROOT / "runs" / name
     run.mkdir(parents=True, exist_ok=True)
+    fingerprint = hashlib.sha256(json.dumps([c, iterations], sort_keys=True).encode() +
+        Path(__file__).read_bytes() + (ROOT / "python/geometry.py").read_bytes()).hexdigest()
+    metadata_path = run / "metadata.json"
+    if metadata_path.exists():
+        previous = json.loads(metadata_path.read_text())
+        hashes = previous.get("prepared_input_hashes", {})
+        if previous.get("preparation_fingerprint") == fingerprint and hashes and all(
+            (run / f).exists() and hashlib.sha256((run / f).read_bytes()).hexdigest() == value
+            for f, value in hashes.items()
+        ):
+            print(f"{name}: matching prepared inputs retained")
+            return
     gmsh.initialize()
     try:
         gmsh.option.setNumber("General.Terminal", 0)
@@ -119,7 +133,6 @@ def prepare(name, iterations=None):
     speed = c["speed_m_s"]
     metadata.update(reynolds=c["density_kg_m3"] * speed * chord / c["viscosity_Pa_s"],
                     settings=c, status="prepared; not a validation result")
-    (run / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     config = f"""% Adapted from SU2 v8.6.0 TestCases/incomp_rans/naca0012/naca0012.cfg
 SOLVER= INC_RANS
 KIND_TURB_MODEL= SA
@@ -177,6 +190,10 @@ SCREEN_OUTPUT= (INNER_ITER, RMS_PRESSURE, RMS_NU_TILDE, LIFT, DRAG)
 SCREEN_WRT_FREQ_INNER= 100
 """
     (run / "config.cfg").write_text(config)
+    metadata["preparation_fingerprint"] = fingerprint
+    metadata["prepared_input_hashes"] = {
+        f: hashlib.sha256((run / f).read_bytes()).hexdigest() for f in ("config.cfg", "mesh.su2")}
+    metadata_path.write_text(json.dumps(metadata, indent=2) + "\n")
     print(name, json.dumps({k: metadata[k] for k in ("nodes", "elements", "minimum_scaled_jacobian", "reynolds")}))
 
 
@@ -184,11 +201,25 @@ def solve(name):
     c = settings()
     solver = Path(os.environ.get("SU2_CFD", ROOT / ".tools/su2/bin/SU2_CFD"))
     run = ROOT / "runs" / name
+    inputs = {f: hashlib.sha256((run / f).read_bytes()).hexdigest() for f in ("config.cfg", "mesh.su2")}
+    solver_hash = hashlib.sha256(solver.read_bytes()).hexdigest()
+    receipt = run / "execution.json"
+    if receipt.exists():
+        previous = json.loads(receipt.read_text())
+        if previous["inputs"] == inputs and previous["solver_sha256"] == solver_hash and all(
+            (run / f).exists() and hashlib.sha256((run / f).read_bytes()).hexdigest() == value
+            for f, value in previous["outputs"].items()
+        ):
+            print(f"{name}: matching completed run retained; check convergence separately")
+            return
     with (run / "solver.log").open("w") as log:
         result = subprocess.run([str(solver), "-t", str(c["threads"]), "config.cfg"],
                                 cwd=run, stdout=log, stderr=subprocess.STDOUT)
     if result.returncode:
         raise RuntimeError(f"SU2 failed ({result.returncode}); inspect {run}/solver.log")
+    receipt.write_text(json.dumps({"inputs": inputs, "solver_sha256": solver_hash,
+        "outputs": {f: hashlib.sha256((run / f).read_bytes()).hexdigest()
+                    for f in ("flow.vtk", "history.csv")}}, indent=2) + "\n")
     print(f"{name}: SU2 exited successfully; convergence must be checked separately")
 
 
@@ -200,7 +231,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.action == "geometry":
         geometries()
-    elif args.action == "prepare":
-        prepare(args.case, args.iterations)
     else:
-        solve(args.case)
+        run = ROOT / "runs" / args.case
+        run.mkdir(parents=True, exist_ok=True)
+        with (run / ".lock").open("w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if args.action == "prepare":
+                prepare(args.case, args.iterations)
+            else:
+                solve(args.case)
