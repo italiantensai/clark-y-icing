@@ -1,0 +1,27 @@
+[settled_clean]
+alpha_deg = 5.0
+cd_pressure = 0.009995605822711341
+cl_pressure = 0.8297994819832616
+fx_pressure = -0.06236422065907314
+fy_pressure = 0.8275130188806933
+
+[settled_front]
+alpha_deg = 5.0
+cd_pressure = 0.026766189190464335
+cl_pressure = 0.7524464938182287
+fx_pressure = -0.03891569728693775
+fy_pressure = 0.7519160348388622
+
+[settled_leading]
+alpha_deg = 5.0
+cd_pressure = 0.021480787423761798
+cl_pressure = 0.7862048880457476
+fx_pressure = -0.04712322442707924
+fy_pressure = 0.7850853150677107
+
+[settled_middle]
+alpha_deg = 5.0
+cd_pressure = 0.022539566306022586
+cl_pressure = 0.7597714371449884
+fx_pressure = -0.043764647471480116
+fy_pressure = 0.7588447300879949

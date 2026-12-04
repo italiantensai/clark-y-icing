@@ -1,0 +1,4 @@
+alpha_deg = 5.0
+chord_m = 0.1502
+speed_m_s = 16.02
+case_names = ["settled_clean", "settled_leading", "settled_front", "settled_middle"]
