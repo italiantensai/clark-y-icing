@@ -52,6 +52,10 @@ def wall_polygon(path):
 
 def case_result(name, c):
     run = ROOT / "runs" / name
+    recorded = json.loads((run / "metadata.json").read_text())["settings"]
+    for key in ("chord_m", "density_kg_m3", "speed_m_s", "alpha_deg", "viscosity_Pa_s"):
+        if recorded[key] != c[key]:
+            raise ValueError(f"{name}: saved {key} differs from current conditions")
     m = meshio.read(run / "flow.vtk")
     p = wall_polygon(run / "mesh.su2")
     distance, indices = cKDTree(m.points[:, :2]).query(p)
@@ -111,6 +115,8 @@ def main():
         raise ValueError("No completed solver output")
     results = {n: case_result(n, c) for n in names}
     summary = {n: r[0] for n, r in results.items()}
+    (ROOT / "results/pilot_conditions.toml").write_text(
+        f"alpha_deg = {c['alpha_deg']}\nchord_m = {c['chord_m']}\nspeed_m_s = {c['speed_m_s']}\n")
     (ROOT / "results/pilot_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     nrows = (len(names) + 1) // 2
     fig, axes = plt.subplots(nrows, 2, figsize=(12, 3.7*nrows), squeeze=False)

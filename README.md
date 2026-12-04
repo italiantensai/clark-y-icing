@@ -15,6 +15,45 @@ SU2を流れの計算に使用し，スプラインによる形状とGmsh格子�
 - 2026-12-04：空の公開リポジトリとして新規作成．授業課題リポジトリを流用せず，このリポジトリで計画・実装・結果を管理する．
 - 実験の元ファイルと会話全文は公開対象に含めない．
 
+## 再現環境と小さなCPU検査
+
+WSL2 Ubuntu 24.04，Python 3.12，Julia 1.13.0を使用する．次をリポジトリのルートで実行する．
+
+```bash
+python3 scripts/setup.py
+source scripts/env.sh
+julia +1.13.0 --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
+python -m pytest -q tests
+julia +1.13.0 --project=. scripts/cpu_example.jl
+python scripts/study.py geometry
+```
+
+セットアップは専用`.venv`と`.tools`を使う．SU2公式zip・座標・venv作成用補助ツールはSHA-256を照合する．Ubuntuの必要ライブラリはローカルに展開する．APTの一覧が古く取得に失敗する場合は，Ubuntu側で一覧を更新して再実行する．
+
+CPU検査は圧力の積分を解析的な値と照合する小さな例で，CFD計算の代わりではない．`geometry_comparison.png`には位置だけを変えた形状を示す．形状を見て氷の位置や量を変更する場合は`config/study.json`を編集する．
+
+## 試行計算と解析
+
+```bash
+source scripts/env.sh
+for case_name in clean leading front middle; do
+  python scripts/study.py prepare --case "$case_name"
+  python scripts/study.py solve --case "$case_name"
+done
+python scripts/analyze.py
+julia +1.13.0 --project=. scripts/analyze_surface.jl
+```
+
+生の格子・ソルバ出力は`runs/`，小容量の診断・表面Cp・図は`results/`に保存する．再解析・再作図は最後の2コマンドで行う．入力設定と格子のhash，収束判定，力の変動幅，壁面y+を`pilot_summary.json`に記録する．圧力CSVは無次元座標・Cp，図中の速度は主流速度に対する比である．
+
+`pilot_checks_passed`がfalseなら，収束した結果として位置間の順位を決めない．trueでも本番の結論には格子・領域依存性と実験照合を追加する．
+
+- [問い・式・境界・数値条件と判定](docs/method.md)
+- [出典・参照元と利用条件](docs/sources.md)
+- [AI提案と確認方法](docs/ai_decisions.md)
+- [形状の比較](results/geometry_comparison.png)
+- [試行の圧力](results/pilot_pressure.png)，[流れ](results/pilot_flow.png)，[収束](results/pilot_convergence.png)
+
 ## 参照
 
 - [授業の最終プロジェクト](https://t2lab-it.github.io/thermofluid-exercise-2026/assignments/final-project.html)

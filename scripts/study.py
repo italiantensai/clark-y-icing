@@ -62,7 +62,8 @@ def prepare(name, iterations=None):
         gmsh.option.setNumber("General.Terminal", 0)
         gmsh.model.add(name)
         geo = gmsh.model.geo
-        def point(p, size=.004):
+        def point(p, size=None):
+            size = c["mesh"]["surface_size_c"] if size is None else size
             return geo.addPoint(float(p[0] * chord), float(p[1] * chord), 0, size * chord)
         pu = [point(p) for p in up]
         pl = [pu[0]] + [point(p) for p in lo[1:]]
@@ -84,11 +85,11 @@ def prepare(name, iterations=None):
         fields.setNumbers(distance, "CurvesList", [upper, lower, trailing])
         fields.setNumber(distance, "Sampling", 400)
         threshold = fields.add("Threshold")
-        for key, value in {"InField": distance, "SizeMin": .004*chord, "SizeMax": .8*chord,
+        for key, value in {"InField": distance, "SizeMin": c["mesh"]["surface_size_c"]*chord, "SizeMax": .8*chord,
                            "DistMin": .02*chord, "DistMax": 2*chord}.items():
             fields.setNumber(threshold, key, value)
         box = fields.add("Box")
-        for key, value in {"VIn": .002*chord, "VOut": .8*chord, "XMin": -.03*chord,
+        for key, value in {"VIn": c["mesh"]["front_size_c"]*chord, "VOut": .8*chord, "XMin": -.03*chord,
                            "XMax": .38*chord, "YMin": -.05*chord, "YMax": .14*chord,
                            "ZMin": -chord, "ZMax": chord}.items():
             fields.setNumber(box, key, value)
@@ -97,8 +98,9 @@ def prepare(name, iterations=None):
         fields.setAsBackgroundMesh(minimum)
         layer = fields.add("BoundaryLayer")
         fields.setNumbers(layer, "CurvesList", [upper, lower, trailing])
-        for key, value in {"Size": .00008*chord, "Thickness": .002*chord,
-                           "Ratio": 1.18, "Quads": 1, "IntersectMetrics": 1}.items():
+        for key, value in {"Size": c["mesh"]["wall_size_c"]*chord,
+                           "Thickness": c["mesh"]["layer_thickness_c"]*chord,
+                           "Ratio": c["mesh"]["layer_ratio"], "Quads": 1, "IntersectMetrics": 1}.items():
             fields.setNumber(layer, key, value)
         fields.setAsBoundaryLayer(layer)
         gmsh.option.setNumber("Mesh.Algorithm", 6)
@@ -156,7 +158,7 @@ CONV_NUM_METHOD_TURB= SCALAR_UPWIND
 MUSCL_TURB= NO
 TIME_DISCRE_TURB= EULER_IMPLICIT
 CONV_FIELD= RMS_PRESSURE
-CONV_RESIDUAL_MINVAL= -9
+CONV_RESIDUAL_MINVAL= {c['pressure_stop_log10']}
 CONV_STARTITER= 100
 CONV_CAUCHY_ELEMS= 100
 CONV_CAUCHY_EPS= 1E-6

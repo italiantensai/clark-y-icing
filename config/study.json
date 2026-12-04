@@ -11,7 +11,10 @@
   "ice_added_area_c2": 0.0002,
   "ice_halfwidth_arc_c": 0.025,
   "farfield_radius_c": 20.0,
-  "solver_iterations": 2000,
+  "solver_iterations": 5000,
+  "pressure_stop_log10": -10.5,
+  "mesh": {"wall_size_c": 0.00004, "layer_thickness_c": 0.002, "layer_ratio": 1.18,
+           "surface_size_c": 0.004, "front_size_c": 0.002},
   "threads": 2,
   "cases": {"clean": null, "leading": 0.02, "front": 0.10, "middle": 0.30}
 }
