@@ -1,0 +1,17 @@
+{
+  "chord_m": 0.1502,
+  "experimental_span_m": 0.0697,
+  "density_kg_m3": 1.196,
+  "temperature_K": 295.05,
+  "speed_m_s": 16.02,
+  "high_speed_m_s": 24.39,
+  "viscosity_Pa_s": 0.00001825,
+  "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+  "alpha_deg": 5.0,
+  "ice_added_area_c2": 0.0002,
+  "ice_halfwidth_arc_c": 0.025,
+  "farfield_radius_c": 20.0,
+  "solver_iterations": 2000,
+  "threads": 2,
+  "cases": {"clean": null, "leading": 0.02, "front": 0.10, "middle": 0.30}
+}
