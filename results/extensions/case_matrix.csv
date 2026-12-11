@@ -1,0 +1,13 @@
+geometry,center_x_c,flow,status
+clean,,steady,existing steady pilot; validation pending
+clean,,upward_gust,planned; CFD not run
+leading,0.02,steady,existing steady pilot; validation pending
+leading,0.02,upward_gust,planned; CFD not run
+front,0.1,steady,existing steady pilot; validation pending
+front,0.1,upward_gust,planned; CFD not run
+middle,0.3,steady,existing steady pilot; validation pending
+middle,0.3,upward_gust,planned; CFD not run
+aft,0.8,steady,planned; CFD not run
+aft,0.8,upward_gust,planned; CFD not run
+near_trailing,0.95,steady,planned; CFD not run
+near_trailing,0.95,upward_gust,planned; CFD not run

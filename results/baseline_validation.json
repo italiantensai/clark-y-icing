@@ -1,0 +1,83 @@
+{
+  "status": "provisional comparison; baseline NOT validated",
+  "settings": {
+    "chord_m": 0.1502,
+    "experimental_span_m": 0.0697,
+    "density_kg_m3": 1.196,
+    "temperature_K": 295.05,
+    "speed_m_s": 16.02,
+    "high_speed_m_s": 24.39,
+    "viscosity_Pa_s": 1.825e-05,
+    "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+    "alpha_deg": 5.0,
+    "ice_added_area_c2": 0.0002,
+    "ice_halfwidth_arc_c": 0.025,
+    "farfield_radius_c": 20.0,
+    "solver_iterations": 5000,
+    "pressure_stop_log10": -10.5,
+    "mesh": {
+      "wall_size_c": 4e-05,
+      "layer_thickness_c": 0.002,
+      "layer_ratio": 1.18,
+      "surface_size_c": 0.004,
+      "front_size_c": 0.002
+    },
+    "threads": 2,
+    "cases": {
+      "clean": null,
+      "leading": 0.02,
+      "front": 0.1,
+      "middle": 0.3
+    }
+  },
+  "source": {
+    "workbook": "2026 \u4e8c\u6b21\u5143\u5358\u72ec\u7ffc\u306e\u7279\u6027\u8a66\u9a13.xlsx",
+    "sha256": "4ec34cb4dbb6a2a3122c92e03ca73fef3f659f4522197f398e918601f94a57e3",
+    "sheet": "\u4f4e\u901f",
+    "range": "B6:U6",
+    "alpha_deg": 5,
+    "speed_m_s": 16.02,
+    "density_kg_m3": 1.196,
+    "water_density_kg_m3": 997.6,
+    "gravity_m_s2": 9.80665,
+    "head_convention": "rise_positive_as_presentation_slide8; workbook itself has no unit/sign labels",
+    "port_map": "manual booklet p86 Table2 and Fig5",
+    "source_files_public": false
+  },
+  "metrics": {
+    "upper": {
+      "count": 11,
+      "rmse": 0.6833866218591419,
+      "mean_bias": -0.5085114214902509,
+      "max_abs_error": 1.4680469808836227
+    },
+    "lower": {
+      "count": 7,
+      "rmse": 0.5286695683019793,
+      "mean_bias": 0.38549446235938334,
+      "max_abs_error": 1.0827068097738497
+    },
+    "all_surface_taps": {
+      "count": 18,
+      "rmse": 0.6277663494679085,
+      "mean_bias": -0.16084246665983754,
+      "max_abs_error": 1.4680469808836227
+    }
+  },
+  "pressure_normalization": "Cp=-rho_water*g*h_mm*0.001/(rho_air*U**2/2)",
+  "fit_applied": false,
+  "experimental_uncertainty_available": false,
+  "unresolved": [
+    "Workbook has no head-sign/unit header; rise-positive convention taken from slide 8",
+    "Check physical positive-angle reference and pressure tubing correspondence",
+    "2D fully turbulent RANS excludes transition, tunnel walls and finite span"
+  ],
+  "private_input_sha256": {
+    "low_alpha5_source.json": "8273845eab356e5a4189b51ec007636c3b681b8e2d1dc1ceb55d44cb2f4b0c1f",
+    "low_alpha5_heads.csv": "d034abe319dd69f4a527fe670737f8bd6efcddab43e26f53a34cd8ac657945d3"
+  },
+  "cfd_input_sha256": {
+    "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+    "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7"
+  }
+}

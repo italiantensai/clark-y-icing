@@ -1,0 +1,17 @@
+{
+  "status": "planned extensions; not CFD results",
+  "geometry_positions_x_c": {"clean": null, "leading": 0.02, "front": 0.10, "middle": 0.30, "aft": 0.80, "near_trailing": 0.95},
+  "geometric_interpretation": "Fixed equal-area upper-surface surrogates; aft positions do not predict actual ice formation. The trailing edge itself is unchanged.",
+  "gust": {
+    "profile": "one_minus_cosine",
+    "direction": "positive wing-coordinate y",
+    "amplitude_over_U": 0.10,
+    "full_length_over_c": 5.0,
+    "begin_time_U_over_c": 2.0,
+    "proposed_dt_U_over_c": 0.02,
+    "assumption": "Exploratory profile, not a measured gust or certification condition",
+    "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+  },
+  "comparison_axes": ["steady", "upward_gust"],
+  "gate_before_production": ["resolve clean experiment comparison", "grid and domain sensitivity", "unsteady time-step and inner-convergence checks", "zero-gust control paired with each gust run"]
+}
