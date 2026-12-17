@@ -34,19 +34,18 @@ def main():
     fig.tight_layout(); fig.savefig(out/'geometry_aft.png', dpi=180); plt.close(fig)
     (out/'geometry_metadata.json').write_text(json.dumps(metadata, indent=2)+'\n')
     g = extension['gust']; tstar = np.linspace(0, 10, 1001); t = tstar*c['chord_m']/c['speed_m_s']
-    w = upward_gust(t, c['speed_m_s'], c['chord_m'], g['amplitude_over_U'], g['full_length_over_c'], g['begin_time_U_over_c'])
+    w = upward_gust(t, c['speed_m_s'], c['chord_m'], g['amplitude_over_U'], g['full_length_over_c'], g['begin_time_U_over_c'], convection_speed_m_s=c['speed_m_s']*np.cos(np.deg2rad(c['alpha_deg'])))
     np.savetxt(out/'proposed_gust.csv', np.c_[t, tstar, w, w/c['speed_m_s']], delimiter=',', header='time_s,tU_c,w_m_s,w_U', comments='')
     fig, ax = plt.subplots(figsize=(8, 3.3)); ax.plot(tstar, w/c['speed_m_s'], color='#147AB0', lw=2)
-    ax.set(xlabel='t U / c', ylabel='Proposed upward gust w/U', title='Proposed input only; no gust CFD result')
+    ax.set(xlabel='t U / c', ylabel='Upward gust w/U', title='Configured gust input at the leading edge')
     ax.grid(alpha=.2); fig.tight_layout(); fig.savefig(out/'proposed_gust.png', dpi=180); plt.close(fig)
     matrix = [dict(geometry=name, center_x_c=center, flow=flow,
-                   status='planned; CFD not run' if name in ('aft', 'near_trailing') or flow == 'upward_gust'
-                          else 'existing steady pilot; validation pending')
+                   status=('execution receipt present; see checked pilot summary' if (ROOT/'runs'/(('settled_'+name) if flow=='steady' else ('gust_'+name+'_dt0.1'))/'execution.json').exists() else 'planned; no completed execution receipt'))
               for name, center in extension['geometry_positions_x_c'].items() for flow in extension['comparison_axes']]
     with (out/'case_matrix.csv').open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=matrix[0], lineterminator='\n'); writer.writeheader(); writer.writerows(matrix)
     print(json.dumps(dict(geometry_cases=len(metadata), planned_combinations=len(matrix), peak_gust_m_s=float(np.max(w)),
-                         full_duration_s=g['full_length_over_c']*c['chord_m']/c['speed_m_s'], CFD_run=False), indent=2))
+                         full_duration_s=g['full_length_over_c']*c['chord_m']/(c['speed_m_s']*np.cos(np.deg2rad(c['alpha_deg']))), output_kind='geometry and input profiles; not flow fields'), indent=2))
 
 
 if __name__ == '__main__':

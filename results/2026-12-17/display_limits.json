@@ -1,0 +1,16 @@
+{
+  "steady_max_speed_over_U": {
+    "clean": 1.518446740910398,
+    "leading": 1.795592963615641,
+    "front": 1.6603569167279335,
+    "middle": 1.4942020201238386,
+    "aft": 1.5001532787298901,
+    "near_trailing": 1.5130750571606288
+  },
+  "common_speed_limit": 1.8,
+  "vorticity_limits": [
+    -18,
+    18
+  ],
+  "vorticity_saturation": "values outside the range use the end colors"
+}

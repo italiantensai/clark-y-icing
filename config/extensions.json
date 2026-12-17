@@ -1,17 +1,47 @@
 {
-  "status": "planned extensions; not CFD results",
-  "geometry_positions_x_c": {"clean": null, "leading": 0.02, "front": 0.10, "middle": 0.30, "aft": 0.80, "near_trailing": 0.95},
+  "status": "Completed pilot extensions on 2026-12-17; not experimentally validated",
+  "geometry_positions_x_c": {
+    "clean": null,
+    "leading": 0.02,
+    "front": 0.1,
+    "middle": 0.3,
+    "aft": 0.8,
+    "near_trailing": 0.95
+  },
   "geometric_interpretation": "Fixed equal-area upper-surface surrogates; aft positions do not predict actual ice formation. The trailing edge itself is unchanged.",
   "gust": {
     "profile": "one_minus_cosine",
     "direction": "positive wing-coordinate y",
-    "amplitude_over_U": 0.10,
+    "amplitude_over_U": 0.1,
     "full_length_over_c": 5.0,
     "begin_time_U_over_c": 2.0,
     "proposed_dt_U_over_c": 0.02,
     "assumption": "Exploratory profile, not a measured gust or certification condition",
-    "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+    "solver_status": "Executed as dimensional incompressible URANS using SU2 Field Velocity Method; output velocity reconstruction checked at wall",
+    "executed_baseline": {
+      "dt_U_over_c": 0.1,
+      "inner_iteration_cap": 25,
+      "end_tU_over_c": 12
+    },
+    "executed_sensitivity": {
+      "cases": [
+        "clean",
+        "front"
+      ],
+      "dt_U_over_c": 0.05,
+      "inner_iteration_cap": 50,
+      "end_tU_over_c": 8
+    },
+    "proposed_dt_U_over_c_note": "Original 2026-12-11 proposal; actual executed settings are recorded separately"
   },
-  "comparison_axes": ["steady", "upward_gust"],
-  "gate_before_production": ["resolve clean experiment comparison", "grid and domain sensitivity", "unsteady time-step and inner-convergence checks", "zero-gust control paired with each gust run"]
+  "comparison_axes": [
+    "steady",
+    "upward_gust"
+  ],
+  "gate_before_production": [
+    "resolve clean experiment comparison",
+    "grid and domain sensitivity",
+    "unsteady time-step and inner-convergence checks",
+    "zero-gust control paired with each gust run"
+  ]
 }

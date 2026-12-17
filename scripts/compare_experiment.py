@@ -82,8 +82,8 @@ def compare(input_dir):
     report = dict(status='provisional comparison; baseline NOT validated', settings=c, source=source,
                   metrics=metrics, pressure_normalization='Cp=-rho_water*g*h_mm*0.001/(rho_air*U**2/2)',
                   fit_applied=False, experimental_uncertainty_available=False,
-                  unresolved=['Workbook has no head-sign/unit header; rise-positive convention taken from slide 8',
-                              'Check physical positive-angle reference and pressure tubing correspondence',
+                  unresolved=['Angle is chord-reference in slide 4; head conversion has -rho*g*h in slide 8 but +rho*g*h in slide 11; raw recording convention remains unresolved',
+                              'Check raw recording/tubing correspondence and mechanical angle-setting uncertainty',
                               '2D fully turbulent RANS excludes transition, tunnel walls and finite span'],
                   private_input_sha256={f: hashlib.sha256((input_dir/f).read_bytes()).hexdigest()
                                        for f in ('low_alpha5_source.json', 'low_alpha5_heads.csv')},
@@ -101,7 +101,7 @@ def compare(input_dir):
     ax.scatter([0], [rows[0]['Cp_experiment']], marker='D', color='black', s=40, label='Common leading tap')
     ax.set(xlim=(-.015, 1.015), xlabel='x/c', ylabel='Cp', title='Clean Clark Y: experiment vs CFD | U=16.02 m/s, nominal alpha=5 deg')
     ax.invert_yaxis(); ax.grid(alpha=.2); ax.legend(ncol=2, fontsize=9)
-    fig.text(.08, .02, 'Provisional: water-head convention and angle reference need confirmation. No fitted corrections.', fontsize=9)
+    fig.text(.08, .02, 'Provisional: conflicting head-conversion signs in source slides 8/11; slide 8 used. No fitted corrections.', fontsize=9)
     fig.tight_layout(rect=(0, .04, 1, 1)); fig.savefig(out/'clean_cp_comparison.png', dpi=180); plt.close(fig)
     print(json.dumps(dict(output=str(out), metrics=metrics, common_leading_tap=rows[0]), indent=2))
 

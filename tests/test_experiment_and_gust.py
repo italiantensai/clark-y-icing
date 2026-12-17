@@ -33,3 +33,8 @@ def test_aft_area_and_unmodified_edges(center):
     np.testing.assert_array_equal(lower, clean_lo)
     np.testing.assert_array_equal(upper[0], clean_up[0])
     np.testing.assert_array_equal(upper[-1], clean_up[-1])
+
+
+def test_gust_convection_is_distinct_from_reference_velocity():
+    np.testing.assert_allclose(upward_gust([1.,3.5,6.],4.,2.,convection_speed_m_s=2.),[0.,.4,0.],atol=1e-14)
+    with pytest.raises(ValueError):upward_gust(1.,4.,2.,convection_speed_m_s=0.)

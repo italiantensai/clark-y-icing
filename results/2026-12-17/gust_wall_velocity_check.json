@@ -1,0 +1,132 @@
+{
+  "interpretation": "FVM fixed-wing velocity = exported velocity + imposed gust",
+  "tolerance_m_s": 0.0001,
+  "checks": [
+    {
+      "case": "clean",
+      "snapshot": "flow_00050.vtk",
+      "gust_clock_tU_c": 5.0,
+      "max_raw_wall_speed_m_s": 1.602,
+      "max_fixed_wing_wall_speed_m_s": 5.584346740583612e-07
+    },
+    {
+      "case": "clean",
+      "snapshot": "flow_00100.vtk",
+      "gust_clock_tU_c": 10.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "clean",
+      "snapshot": "flow_00120.vtk",
+      "gust_clock_tU_c": 12.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "leading",
+      "snapshot": "flow_00050.vtk",
+      "gust_clock_tU_c": 5.0,
+      "max_raw_wall_speed_m_s": 1.602,
+      "max_fixed_wing_wall_speed_m_s": 5.493713184367977e-07
+    },
+    {
+      "case": "leading",
+      "snapshot": "flow_00100.vtk",
+      "gust_clock_tU_c": 10.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "leading",
+      "snapshot": "flow_00120.vtk",
+      "gust_clock_tU_c": 12.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "front",
+      "snapshot": "flow_00050.vtk",
+      "gust_clock_tU_c": 5.0,
+      "max_raw_wall_speed_m_s": 1.602,
+      "max_fixed_wing_wall_speed_m_s": 5.406211569525254e-07
+    },
+    {
+      "case": "front",
+      "snapshot": "flow_00100.vtk",
+      "gust_clock_tU_c": 10.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "front",
+      "snapshot": "flow_00120.vtk",
+      "gust_clock_tU_c": 12.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "middle",
+      "snapshot": "flow_00050.vtk",
+      "gust_clock_tU_c": 5.0,
+      "max_raw_wall_speed_m_s": 1.602,
+      "max_fixed_wing_wall_speed_m_s": 5.348709841701549e-07
+    },
+    {
+      "case": "middle",
+      "snapshot": "flow_00100.vtk",
+      "gust_clock_tU_c": 10.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "middle",
+      "snapshot": "flow_00120.vtk",
+      "gust_clock_tU_c": 12.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "aft",
+      "snapshot": "flow_00050.vtk",
+      "gust_clock_tU_c": 5.0,
+      "max_raw_wall_speed_m_s": 1.602,
+      "max_fixed_wing_wall_speed_m_s": 5.317191509313091e-07
+    },
+    {
+      "case": "aft",
+      "snapshot": "flow_00100.vtk",
+      "gust_clock_tU_c": 10.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "aft",
+      "snapshot": "flow_00120.vtk",
+      "gust_clock_tU_c": 12.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "near_trailing",
+      "snapshot": "flow_00050.vtk",
+      "gust_clock_tU_c": 5.0,
+      "max_raw_wall_speed_m_s": 1.602,
+      "max_fixed_wing_wall_speed_m_s": 5.608456616901236e-07
+    },
+    {
+      "case": "near_trailing",
+      "snapshot": "flow_00100.vtk",
+      "gust_clock_tU_c": 10.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    },
+    {
+      "case": "near_trailing",
+      "snapshot": "flow_00120.vtk",
+      "gust_clock_tU_c": 12.0,
+      "max_raw_wall_speed_m_s": 0.0,
+      "max_fixed_wing_wall_speed_m_s": 0.0
+    }
+  ]
+}

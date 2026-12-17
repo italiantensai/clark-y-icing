@@ -1,0 +1,23 @@
+[aft]
+cd_pressure = 0.014013508671974428
+cl_pressure = 0.7838734619136829
+
+[clean]
+cd_pressure = 0.009995605822711341
+cl_pressure = 0.8297994819832616
+
+[front]
+cd_pressure = 0.026766189190464335
+cl_pressure = 0.7524464938182287
+
+[leading]
+cd_pressure = 0.021480787423761798
+cl_pressure = 0.7862048880457476
+
+[middle]
+cd_pressure = 0.022539566306022586
+cl_pressure = 0.7597714371449884
+
+[near_trailing]
+cd_pressure = 0.010572699295102857
+cl_pressure = 0.8124812276680056

@@ -1,0 +1,1294 @@
+{
+  "control_clean_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06",
+        "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+        "seed_flow_00000.csv": "1205934645e31edc29dcb53e194ca211d5672f574fb3217a0c25b34ac060423d",
+        "seed_flow_00001.csv": "1205934645e31edc29dcb53e194ca211d5672f574fb3217a0c25b34ac060423d"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "947970922a98dbf8befca970ee18d9831bc60f422c26c977e319e7c703d71a21",
+        "flow_00100.vtk": "da867170102ac1940b1f495c676632b18a782146fd9dc3f7fb2bf0f4a032c682",
+        "restart_flow_00050.csv": "33b51858f1f5e34658b5cce19fb782ab90899b5af891e9c3367d20d0e28c2186",
+        "restart_flow_00100.csv": "c6a2027124033f945baea92ff26d26899169223578057c762d514d8a803eb696",
+        "history_00002.csv": "a4b6ecf5d31c5ac6beea613a28c6a168e44a4e81e01e4f500a7a9134a577f690",
+        "restart_flow_00099.csv": "56e5e933109de3942db67829eecc554c93e39aca03322159bebbd7c4ae855b5a",
+        "flow_00120.vtk": "91a3c44f659892fef54b505cfd35a15de687faa88690b8760597e6fc7623a6e3",
+        "restart_flow_00119.csv": "14cf37c325010acc94894f6928af684abbcd4bd76c1d564480eb8baecf847c35",
+        "flow_00050.vtk": "451f99b28c7327edbde382eb221f2cfaf48d6ed98d7eb70de7381d3b65f28b51",
+        "restart_flow_00049.csv": "b2d898cde78ee0036afeca7db365a31fc50a777d61086391e0cbf7809ff1a522"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "clean",
+      "gust": false,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "12450d65873ed2dacac07ac2ba257e00f15405637fbf257caf31fdc91b1e620f"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06"
+    },
+    "published_config": "configs/control_clean_dt0.1.cfg"
+  },
+  "gust_clean_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0",
+        "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+        "seed_flow_00000.csv": "1205934645e31edc29dcb53e194ca211d5672f574fb3217a0c25b34ac060423d",
+        "seed_flow_00001.csv": "1205934645e31edc29dcb53e194ca211d5672f574fb3217a0c25b34ac060423d"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "7d590c6f5b7f52253a7e52badd2b6f52cb509c01434395ccb4e269b7ab360be4",
+        "flow_00100.vtk": "fbacbc834c38d89da545e9080bf2837fb9d71954e7a56ef3b70f479956e09fc8",
+        "restart_flow_00050.csv": "2cd113e99e271ee99579db988294faffcd6fae0a594f8fbbd899daa6c6201f08",
+        "restart_flow_00100.csv": "fa9cfcf983f44d782914607e313e9f80a0c0752861a129caa66d4827bb4747e2",
+        "history_00002.csv": "686f8adc86349fa48247feaf118de70009a672ecf9f718ed21f2089536afb930",
+        "restart_flow_00099.csv": "55c5f81b2938ce75cf2d266153688354857a17c5d7c18fb636304839d9b2afff",
+        "flow_00120.vtk": "22a0f9d099ea417ea92659cebfdfe07ba1100037149e4ba4a0473dba113a8a13",
+        "restart_flow_00119.csv": "1622195ddcc3e4e0915c68e31e3e034d2f892b25782a1a09b15b040ee1c841ca",
+        "flow_00050.vtk": "e774b9df7430755e5a131ab21e4432377c043e3b04124677eba840d90f0d69e8",
+        "restart_flow_00049.csv": "2ac200b0b667d08290503d44b0f20cd31741ef240910379d328129250dcd1b6a"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "clean",
+      "gust": true,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "12450d65873ed2dacac07ac2ba257e00f15405637fbf257caf31fdc91b1e620f"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0"
+    },
+    "published_config": "configs/gust_clean_dt0.1.cfg"
+  },
+  "control_leading_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06",
+        "mesh.su2": "6d7858c3650b856e733d6584033689e4b076b43d2546a1309dc1786cce992fad",
+        "seed_flow_00000.csv": "972e7f6c389f6a93c1ccceabc8e5297946e7d96dfeb28380de1520f52fd01214",
+        "seed_flow_00001.csv": "972e7f6c389f6a93c1ccceabc8e5297946e7d96dfeb28380de1520f52fd01214"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "89672528d646a0f9e09c345d952d3495ac700c4d65b039737ef4a835da19151c",
+        "flow_00100.vtk": "3bd0adf948db097729608c8fde9de440347876480912739f4f900942b0f96960",
+        "restart_flow_00050.csv": "6f7b2fd1fb8589f6b54842df1ac24d6dd39d162ab5721ef90257778f514ac05f",
+        "restart_flow_00100.csv": "6aad47285be2bb3a9c92c5228f0953c9a735dab8d97e89653acb94646f43ee2a",
+        "history_00002.csv": "2b68108bd028545147ea061562fa1372bdef27913c09e97042630654febf44b6",
+        "restart_flow_00099.csv": "4ac913dbacda16fbae57210afbd9b9bd29eae583ca9fd04d894bc66088d1e479",
+        "flow_00120.vtk": "1e13bb7a6296efa9e18fad6e712b0b1f33ab79e6169031a10daef11f1022eb3a",
+        "restart_flow_00119.csv": "d0df872c83e9b26b70369e5a98db08cf3687320442b7038fb5abf15cc563df81",
+        "flow_00050.vtk": "894e1eea63315f24e08b82e6fd313cb0edaf6b2bf29499a3f5701e75690ed572",
+        "restart_flow_00049.csv": "8fceb9c7edda5c84ed6eb1ec55efe45995c10fe2885f67a3a9a82cd7b6617cc2"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "leading",
+      "gust": false,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "6d7858c3650b856e733d6584033689e4b076b43d2546a1309dc1786cce992fad",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "82120ce52b719fc397ad67da65571b38011d82de847e86bf27882e5cb96632b2"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06"
+    },
+    "published_config": "configs/control_leading_dt0.1.cfg"
+  },
+  "gust_leading_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0",
+        "mesh.su2": "6d7858c3650b856e733d6584033689e4b076b43d2546a1309dc1786cce992fad",
+        "seed_flow_00000.csv": "972e7f6c389f6a93c1ccceabc8e5297946e7d96dfeb28380de1520f52fd01214",
+        "seed_flow_00001.csv": "972e7f6c389f6a93c1ccceabc8e5297946e7d96dfeb28380de1520f52fd01214"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "bb9b49772cd07362e0db5e8c44baaa83478b1000f36229f58ab5b12651693dc6",
+        "flow_00100.vtk": "c646de4242c6a19e18249265f5b0a153c4b679ba2646eaf66419872826618b66",
+        "restart_flow_00050.csv": "8c772123e747c7b9f02b31be427548aadf45947f20da6feeea8232eaab8f428b",
+        "restart_flow_00100.csv": "b6e6c967556842f3533ab6252c5b01cdbd6d1ef33b5917fe8ba1666c8605bd26",
+        "history_00002.csv": "01a4feae98a0bd9e3dc422d1b090084cdda92397f7790fdd8d0de963a6ad7280",
+        "restart_flow_00099.csv": "e9c93bd172261aba7b90e0f9d020c432d3b578bc8fcc2848bbe1e76ced7b3b9c",
+        "flow_00120.vtk": "e1bff56ae76bcd9743e4cc3aa177c9d9387bd75b58d024de040f4b833ae9b399",
+        "restart_flow_00119.csv": "6268465eb35a0aefe7edc892cc552aec6475f62162f8bc727dce08687fbd92b6",
+        "flow_00050.vtk": "24043041e168a159685d25cda19890ceb4e03b789d8ed258510b5d0f556927b3",
+        "restart_flow_00049.csv": "6892a706f1d1096b468d7fdb964e2af95a65b63fc8453b24398e8966f206e26f"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "leading",
+      "gust": true,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "6d7858c3650b856e733d6584033689e4b076b43d2546a1309dc1786cce992fad",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "82120ce52b719fc397ad67da65571b38011d82de847e86bf27882e5cb96632b2"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0"
+    },
+    "published_config": "configs/gust_leading_dt0.1.cfg"
+  },
+  "control_front_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06",
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+        "seed_flow_00000.csv": "0a71ca5e9b968c65fa9497f4aae0d8f5181dde6b28b04de4c9b88d2ab562e95e",
+        "seed_flow_00001.csv": "0a71ca5e9b968c65fa9497f4aae0d8f5181dde6b28b04de4c9b88d2ab562e95e"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "9161a06ca1f9f701b8d1b5d1b4900e03972e9056e38760c46b12264c1d71a646",
+        "flow_00100.vtk": "c53bae50ac310396306e481b34db36912006316d45806561eaa2e242d5862608",
+        "restart_flow_00050.csv": "5f4919c4c45ac30593709e71fa69bb7b6a4533b1420089f1a0977cb631d8721a",
+        "restart_flow_00100.csv": "33dedcaa950249c9d9957af8ec704743fbef3a10aee09c5c7e5686f6cc399177",
+        "history_00002.csv": "26868d68e7c665f332edd574ce5781dc0e42f5f368468dd7fdc3067ec5eeb848",
+        "restart_flow_00099.csv": "5a7714961a4c631908ebe7924602fcb8971c4737cc10346a7fc3e736809a1707",
+        "flow_00120.vtk": "6bf0ce94a0f10958e083c496ffa08215b54124a229004b8af014256401d05973",
+        "restart_flow_00119.csv": "3f45ba8f4a3a067fc1f42f9489470bb946ae151d2a1857f7eea63c9117171436",
+        "flow_00050.vtk": "fa346cce4ca1e988dbcbcbb93e6a7f3ce1eb88859b92428c2b86e58e9cda8677",
+        "restart_flow_00049.csv": "2fc54bba6ecef884cdcc5a49899b80646a01faa72bbefae8e95fb9d68274512f"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "front",
+      "gust": false,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "023f655265177ea42ef156eeb4416803a8bcdd88ee34a31ae1a934cc10452bde"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06"
+    },
+    "published_config": "configs/control_front_dt0.1.cfg"
+  },
+  "gust_front_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0",
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+        "seed_flow_00000.csv": "0a71ca5e9b968c65fa9497f4aae0d8f5181dde6b28b04de4c9b88d2ab562e95e",
+        "seed_flow_00001.csv": "0a71ca5e9b968c65fa9497f4aae0d8f5181dde6b28b04de4c9b88d2ab562e95e"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "d77505be673381f3a62c86a9393024fb092768f9527fedfb23936f157cb1dca3",
+        "flow_00100.vtk": "3d0615e13aa7e3538c300f80540c74bd97233cc8f7924459b0dc30f43367c5d8",
+        "restart_flow_00050.csv": "05ae985f73afa9a33169982adfc75f53c7ceac7e3d320b1a8c291e4a9c3b13b1",
+        "restart_flow_00100.csv": "01aa2e7283b050f28f7c56dfcd87cdf1ef2c6d7e8226bd0471914bb6d23410cf",
+        "history_00002.csv": "e383652d88ba6e33a99662699e4241f931692da170d51ae541511d2a750890fa",
+        "restart_flow_00099.csv": "f834ea689f8a8151c9382b3c4fb2109feb86497cda9be0320728bef3d1926268",
+        "flow_00120.vtk": "9f3a0de25a0581a4a232a701649d294f2914f64274e3a33b1f3f8f451e73a486",
+        "restart_flow_00119.csv": "da1cf9d8de5549f18ce3bfde173122de808825dbcf94834f4dca1ff08dcdf9ed",
+        "flow_00050.vtk": "a57041579ffcc8bf056d65ba6f54eca3eec6ca6ff38793ba587cd4f5ab1a2053",
+        "restart_flow_00049.csv": "ff43cf063b6a8a78e8a9a99624975d8f05a6281df9a6b8274b60a518330f7c92"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "front",
+      "gust": true,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "023f655265177ea42ef156eeb4416803a8bcdd88ee34a31ae1a934cc10452bde"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0"
+    },
+    "published_config": "configs/gust_front_dt0.1.cfg"
+  },
+  "control_middle_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06",
+        "mesh.su2": "c489280d58db8d67eae46e2053daa0f25493c3feb5a55e20afc0647dc7194900",
+        "seed_flow_00000.csv": "7230e5c8877d7e6cdc5721062c3fd976b72a436731e13625b9277a2535365bf7",
+        "seed_flow_00001.csv": "7230e5c8877d7e6cdc5721062c3fd976b72a436731e13625b9277a2535365bf7"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "82d58c25c70efda67399867687a3d9eae528b22694bb090a7eb037111ebc7680",
+        "flow_00100.vtk": "bb93090339e96b2e6792629e48b9f362833488f3fb6c8056032c102402c31caa",
+        "restart_flow_00050.csv": "9a64b3ab6f3a37f61dcc44348c6a11c942a9ecbc02a209762509427f787ab96b",
+        "restart_flow_00100.csv": "304585a4b932928b1c6ea8eb3d5c031680c65a3c1d4a745109e020b5261617c8",
+        "history_00002.csv": "0bae3794ada6b00bddfbc1fb0084160608919dd5412287ad8033802209644b01",
+        "restart_flow_00099.csv": "6045451e2724f461d1e9d99a065bd16252c916cdd2a76e29a8057f3f6f41c97f",
+        "flow_00120.vtk": "ceec13c243a23acdc77236d87a7d742ee65617a3271fad00a4af1882a35ada67",
+        "restart_flow_00119.csv": "b21138a134025439ec30dea43224a661c618d9f8300df79bbe3c90d3ede4748c",
+        "flow_00050.vtk": "c0aea972549d8e8d7ec9da76995b140677a45142ab2d028581019589b4d5215f",
+        "restart_flow_00049.csv": "df4b05eafeb9b6a94a74fca43743acf44c13dcbb5eaeb20858a3e82cee30b11a"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "middle",
+      "gust": false,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "c489280d58db8d67eae46e2053daa0f25493c3feb5a55e20afc0647dc7194900",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "7070fadcaa04b0405568b788b031f6de8fd68a336e55fcc568ac8a24edd61c70"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06"
+    },
+    "published_config": "configs/control_middle_dt0.1.cfg"
+  },
+  "gust_middle_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0",
+        "mesh.su2": "c489280d58db8d67eae46e2053daa0f25493c3feb5a55e20afc0647dc7194900",
+        "seed_flow_00000.csv": "7230e5c8877d7e6cdc5721062c3fd976b72a436731e13625b9277a2535365bf7",
+        "seed_flow_00001.csv": "7230e5c8877d7e6cdc5721062c3fd976b72a436731e13625b9277a2535365bf7"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "65650b47c312c2c2717ebcfc0c6cbaae0230e6afa3b9b36d9dc0ae08858d2436",
+        "flow_00100.vtk": "8afe77161003c9fd66f322abdf5d29a918a4cc87d633d58cf632b8d206b7fbc6",
+        "restart_flow_00050.csv": "d4ad3c98292c284676fc16e7b8de92c6c44f6388b051b4636e47b8227e8b0109",
+        "restart_flow_00100.csv": "c12961b48d37eeeeff40c45aeee47a03c8894068a56b936ab0a23dcb308c9186",
+        "history_00002.csv": "415b2a68dc5fe9646aba2c3bd8da85647fae44615c80e8a5c0dd325ac36b23a2",
+        "restart_flow_00099.csv": "a4f9fdc428de223d2dbc371381ad184c1dae9d78be71624e82a7e0bca3386476",
+        "flow_00120.vtk": "cc475af38354c643b60630a28abbe908bff803b91beb8786807bd2ad4c55c1ff",
+        "restart_flow_00119.csv": "d735571b248de0e8f819167139d96735420923791fc425ddfa2ae907dd1e1e9a",
+        "flow_00050.vtk": "f4d20f83d5f50cb1c137b3b489da94d64ec4267a8c83e955a943736d06951df2",
+        "restart_flow_00049.csv": "e53ec1181cbfac3e3a3047f45be00ea5518644913cbec4c7b1ac4d82b631c9d5"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "middle",
+      "gust": true,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "c489280d58db8d67eae46e2053daa0f25493c3feb5a55e20afc0647dc7194900",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "7070fadcaa04b0405568b788b031f6de8fd68a336e55fcc568ac8a24edd61c70"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0"
+    },
+    "published_config": "configs/gust_middle_dt0.1.cfg"
+  },
+  "control_aft_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06",
+        "mesh.su2": "aaaf99e5b0ee34ea7473895e585eda86ae5209f8be31f94f1398c32e85864865",
+        "seed_flow_00000.csv": "ba0b04456b7104ea3d0789db2e4cb4c0ff724e06b468a968524986c5b21632aa",
+        "seed_flow_00001.csv": "ba0b04456b7104ea3d0789db2e4cb4c0ff724e06b468a968524986c5b21632aa"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "79ebcc9d0efb981d63675f2dfdac2e370584e680b4d4989316731c304dcfd6f8",
+        "flow_00100.vtk": "ed88e65bc9f685db4e781ec658823d6c3a3b21116d35b88f86404e5567b09d74",
+        "restart_flow_00050.csv": "9779fefc6a5b460d25824a91d21c5b646cc52b2a4ef8865e7a66d0f5025238e1",
+        "restart_flow_00100.csv": "574bc5afe8fc6627401ad0583e6321242a6ed845278677762da7e4a924347095",
+        "history_00002.csv": "a42ec13214800a04f7128132ba56610d0161702c7a47a4fc5ec1ebe83871deab",
+        "restart_flow_00099.csv": "a2677555103e8460362cd20a3b9e1dc89813fa4fcf6aeb1546fd123f8677cd52",
+        "flow_00120.vtk": "274fcf62cf9a036851ab4825c22e351381a44c195dfe9bc88a729c92fdf5ec6f",
+        "restart_flow_00119.csv": "b918c8d790346da613a7dc864ea175654b6223a1952a37e687dfa537d2235704",
+        "flow_00050.vtk": "b01ab6d7fe89541c9366ef7a324dccc64398595d8d5eca922f2ef7c4420cd9ac",
+        "restart_flow_00049.csv": "651ad889a94e17225711f490f00c28d528f2cf3222e02f7e4665f41c452ad9fb"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "aft",
+      "gust": false,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "aaaf99e5b0ee34ea7473895e585eda86ae5209f8be31f94f1398c32e85864865",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "939e9c40d0972a82931def55af73d2a1c5b8fa2a183cf3c4e82727b9e305ef59"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06"
+    },
+    "published_config": "configs/control_aft_dt0.1.cfg"
+  },
+  "gust_aft_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0",
+        "mesh.su2": "aaaf99e5b0ee34ea7473895e585eda86ae5209f8be31f94f1398c32e85864865",
+        "seed_flow_00000.csv": "ba0b04456b7104ea3d0789db2e4cb4c0ff724e06b468a968524986c5b21632aa",
+        "seed_flow_00001.csv": "ba0b04456b7104ea3d0789db2e4cb4c0ff724e06b468a968524986c5b21632aa"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "eac99d738bd9ff0161c8614a68c5d9ccbc915182707ac1088806b68d328ea43d",
+        "flow_00100.vtk": "d0d386e3d5b1a7ddad26b861b439566dee64423fcb36732da626fb150e06f8ff",
+        "restart_flow_00050.csv": "c4f028b0721c5a1811178095d226925f3c970bd4393d78e2a0d8c1a42bbc9c8f",
+        "restart_flow_00100.csv": "ecae160b0abb83e6496b272d3e27a503fe943e729ea8c5306dd0142ea2de4fa1",
+        "history_00002.csv": "5841285b12ce78cbd927c51560808d1231711123007d13f04fdfb648cb47c018",
+        "restart_flow_00099.csv": "346ec0785ea735411966e8f1480f2cf317ea737b4db3933feb9a811f4234b3ac",
+        "flow_00120.vtk": "d716c8737929eab506ae513e197f59cccaea5d5b2f3374fcf641f9366f75331a",
+        "restart_flow_00119.csv": "3161b1e78552c861a7d490d6f6b50445a6ce520444ad386a0e57140a3ef84795",
+        "flow_00050.vtk": "93aff862cd3b06e7020fa638fe8899248334d2139b7837b431e9e7433df9c62b",
+        "restart_flow_00049.csv": "6cb5f44a7a6b1420895dfad507b8840c9f4e4a37ce1501af47f3c5881ce5b515"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "aft",
+      "gust": true,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "aaaf99e5b0ee34ea7473895e585eda86ae5209f8be31f94f1398c32e85864865",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "939e9c40d0972a82931def55af73d2a1c5b8fa2a183cf3c4e82727b9e305ef59"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0"
+    },
+    "published_config": "configs/gust_aft_dt0.1.cfg"
+  },
+  "control_near_trailing_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06",
+        "mesh.su2": "93c7ed43f45ba426d7625bc9a2c3d1d486a6ccf12f2820356a3ee79e2786e25f",
+        "seed_flow_00000.csv": "3bdd63958dcaf29d085ab6c6dcaa3faba27e443177cdc30ed5d7ffc529e426ee",
+        "seed_flow_00001.csv": "3bdd63958dcaf29d085ab6c6dcaa3faba27e443177cdc30ed5d7ffc529e426ee"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "3f65aafbc1a40c143b6695b9589699f08f84bb36576328af59bf059d77a86e29",
+        "flow_00100.vtk": "bb9a39ac5d214ff2389093e22d5548b008ff545727469a7e1a85fcb42283068f",
+        "restart_flow_00050.csv": "2521ed8ad19c91605dcb5579c264761a55975eeab27cc2030b8ec06407346061",
+        "restart_flow_00100.csv": "e1a86465bd252c17f8a63e4b9d1141ed7e8b8f71f189152147b43104f3110653",
+        "history_00002.csv": "6c70435cf58087516f9fdde42791fc7f48a8c484f38b5d6403b306078f5cf987",
+        "restart_flow_00099.csv": "5582b4c8437601a713f44a177714f91c26777e11af895f9653656b2f2947d80e",
+        "flow_00120.vtk": "c479419fc155f90eb512c6e88358e829ee6fa5a0f2d6cc5a79dcd05cea1ac6ba",
+        "restart_flow_00119.csv": "f04b63f232389811aac460fc43185134ac072ea8626822047e877b43e1fd07ff",
+        "flow_00050.vtk": "28c39c69034028e35b1817260c09b1801b110c61e110611870ed9aec6c6283b3",
+        "restart_flow_00049.csv": "41e163aa05d2ea945ea59a7e350644aa6df07c47fd8d44e820693eb3c649eaa1"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "near_trailing",
+      "gust": false,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "93c7ed43f45ba426d7625bc9a2c3d1d486a6ccf12f2820356a3ee79e2786e25f",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "ab127e496ba960094cb9c3419d3d1a13abdc21c1749e758f304d70dba6ca2a15"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "844b70d8857a0ada144b4e8c855d9a6695a7cacc8b20d2c6b0dd16c116f34c06"
+    },
+    "published_config": "configs/control_near_trailing_dt0.1.cfg"
+  },
+  "gust_near_trailing_dt0.1": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0",
+        "mesh.su2": "93c7ed43f45ba426d7625bc9a2c3d1d486a6ccf12f2820356a3ee79e2786e25f",
+        "seed_flow_00000.csv": "3bdd63958dcaf29d085ab6c6dcaa3faba27e443177cdc30ed5d7ffc529e426ee",
+        "seed_flow_00001.csv": "3bdd63958dcaf29d085ab6c6dcaa3faba27e443177cdc30ed5d7ffc529e426ee"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00120.csv": "a2369948bc895ba5954885188a6d75985192614362b58519a5774ae232ede5df",
+        "flow_00100.vtk": "b293b2f1351b26888ccdac1e285eee0f25e98989b5d672bfaf56e4b44a1e1aec",
+        "restart_flow_00050.csv": "84f4b90af4c6088ac3b37b66f982aa989f88f0da913934e869eb928a54f70c14",
+        "restart_flow_00100.csv": "af3b5e40c653884844b80c5a2b9cb1c5b2d64c5d05d61889e2890abb5ac243c0",
+        "history_00002.csv": "41b1e378fc6d92223e914d2f96bac5510728c1f65e1666626242954034f80cdf",
+        "restart_flow_00099.csv": "82f05963a20b155c7e201b15d221ac72d283f21bab67e34173054df4873dce42",
+        "flow_00120.vtk": "05c99cac68090fab1cfa41a216a9a20768ac0c8b863a980837be15c67ee292af",
+        "restart_flow_00119.csv": "136aa48a630b9a218f92334ba79373a037755dfd5d7fc8d5f45f53ec4b5269f5",
+        "flow_00050.vtk": "207be0d903430f5c5858ac5241ae48bd71bdf1659e62ed48698befa2ec11634d",
+        "restart_flow_00049.csv": "cbc03f89deb07fe902b19f64c62e7f09bc96b401fbe1420ccaacb0eb3a7da459"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "near_trailing",
+      "gust": true,
+      "dtstar": 0.1,
+      "endstar": 12.0,
+      "max_inner": 25,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000937578027465668,
+      "parent_sha256": {
+        "mesh.su2": "93c7ed43f45ba426d7625bc9a2c3d1d486a6ccf12f2820356a3ee79e2786e25f",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "ab127e496ba960094cb9c3419d3d1a13abdc21c1749e758f304d70dba6ca2a15"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "e35f4f2049af2a824508d488e123f32c496a0d931d2c23202367bead4c27fda0"
+    },
+    "published_config": "configs/gust_near_trailing_dt0.1.cfg"
+  },
+  "control_clean_dt0.05": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "04da2173063586e2f914a877aa9e6e738fa76cb2fa1768179d54c4af0a2b4088",
+        "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+        "seed_flow_00000.csv": "1205934645e31edc29dcb53e194ca211d5672f574fb3217a0c25b34ac060423d",
+        "seed_flow_00001.csv": "1205934645e31edc29dcb53e194ca211d5672f574fb3217a0c25b34ac060423d"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00150.csv": "dc1c84e57a6ecbc77af6aa0079a65f31288c5eb4aa6f62c726c2e08e012470b2",
+        "flow_00100.vtk": "3caa3d7d69bfe0c16610404f72b2898333841d647d8993e5ab039e9cb80d139b",
+        "restart_flow_00159.csv": "d358f09be80c8de9ca24f62b085b18a3abd4a3f1eb9649fa436b7cb5c6662850",
+        "flow_00150.vtk": "0f9aa4aaa8388d80510d599de841969f90e0f89691915c37eb85ae40231df810",
+        "restart_flow_00050.csv": "c6d4796bd7d21e5b47b39d7b0c1926401b6407935b931be891f266f6b159b01e",
+        "flow_00160.vtk": "49802798f9011e1ca2dc487fe22bfb802c054b9cf01f0e21981ee87bd8dc5416",
+        "restart_flow_00100.csv": "1fc851609772f02aec91d6db20c79be6b8c5dcec3a931589a529b82e584ec98a",
+        "restart_flow_00149.csv": "c181bef469d8ea19d92d358e9cfb06d7168d4bb7b6a00dea303d50ff6360ed73",
+        "history_00002.csv": "972a36ef86c16945ce19ee7b45b232fa7e0320f399c26d2b540d0494eada1ca7",
+        "restart_flow_00099.csv": "7f7f855f2ed956948d50d39008c4753e225b9cab451589a7097682cc30009862",
+        "restart_flow_00160.csv": "c5d67ded2b5b980862d109ad4ed33fcf1e1bb32e10db1e21690d404d33ce54e5",
+        "flow_00050.vtk": "2f5bc18b609dda32be69fc846b192305d281d7ca42acb05467b0bc56ccf7528e",
+        "restart_flow_00049.csv": "52304d09089ad1e3a16f6d4d2f36d440cf93d6a70af060a9873058ff76eda312"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "clean",
+      "gust": false,
+      "dtstar": 0.05,
+      "endstar": 8.0,
+      "max_inner": 50,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000468789013732834,
+      "parent_sha256": {
+        "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "12450d65873ed2dacac07ac2ba257e00f15405637fbf257caf31fdc91b1e620f"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "04da2173063586e2f914a877aa9e6e738fa76cb2fa1768179d54c4af0a2b4088"
+    },
+    "published_config": "configs/control_clean_dt0.05.cfg"
+  },
+  "gust_clean_dt0.05": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "21b711cefb0a1b70ebf3e6ca8d97762025ef8855cc6ccb35b3bef5d5367f31cc",
+        "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+        "seed_flow_00000.csv": "1205934645e31edc29dcb53e194ca211d5672f574fb3217a0c25b34ac060423d",
+        "seed_flow_00001.csv": "1205934645e31edc29dcb53e194ca211d5672f574fb3217a0c25b34ac060423d"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00150.csv": "8414e58d5d145d157fa317924c9ac459c0f693b74596a0ca05c1c5b6435989eb",
+        "flow_00100.vtk": "afccab3201848f58e09ff2b8632744ecdd41da566a8ce38f580646fe345e3bed",
+        "restart_flow_00159.csv": "3b5a1a3714b5cd66ff937aaff2da43a888bfd0a79fc641ea57995355285e2815",
+        "flow_00150.vtk": "f921595e73bb1515fa584c9f46214d13674804768c0d9c62aa067820441a27f9",
+        "restart_flow_00050.csv": "1769900f6e1075aba360fa025999a23081e6096ab4004d7ad53e7711bcfb2d2e",
+        "flow_00160.vtk": "7aef4577c3bc183a734fecd692b8c6fcb3eb77a0abd927701a81d853be150ea0",
+        "restart_flow_00100.csv": "25c16a7d09125dee147fb4867867dfd7a2c86e6d05df4580dfc50288a25048ab",
+        "restart_flow_00149.csv": "77b6a3f007ef23d858c8a38acf70612cb82cef562e42b41d22f38982da0a0742",
+        "history_00002.csv": "2cf350e3499e90a186d1b11386b3db078f6910e70db4aa4a602fea8bdd64d1c0",
+        "restart_flow_00099.csv": "8682669e2d14004cbb4a940ce20e63064c88e70d93e8f9e74a1c4efa529f2a73",
+        "restart_flow_00160.csv": "7d755ccbb11cb83ec7359dd32ba899969ba4a2a75502366b18f5d3884bd1adf5",
+        "flow_00050.vtk": "bb7104e316bb9d14cdb2256a9fbed79da0ad48b74221269e1d22d1fad0144818",
+        "restart_flow_00049.csv": "0108060304bb16b346a03313dc9a98438d9b0e5522a1eabe4567bb21e1e43fd1"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "clean",
+      "gust": true,
+      "dtstar": 0.05,
+      "endstar": 8.0,
+      "max_inner": 50,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000468789013732834,
+      "parent_sha256": {
+        "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "12450d65873ed2dacac07ac2ba257e00f15405637fbf257caf31fdc91b1e620f"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "21b711cefb0a1b70ebf3e6ca8d97762025ef8855cc6ccb35b3bef5d5367f31cc"
+    },
+    "published_config": "configs/gust_clean_dt0.05.cfg"
+  },
+  "control_front_dt0.05": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "04da2173063586e2f914a877aa9e6e738fa76cb2fa1768179d54c4af0a2b4088",
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+        "seed_flow_00000.csv": "0a71ca5e9b968c65fa9497f4aae0d8f5181dde6b28b04de4c9b88d2ab562e95e",
+        "seed_flow_00001.csv": "0a71ca5e9b968c65fa9497f4aae0d8f5181dde6b28b04de4c9b88d2ab562e95e"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00150.csv": "356f3fc7a4b99e9104fef9996f02763403418e4613cf80e5375e4ec3adf9f3d0",
+        "flow_00100.vtk": "b3abbd532b17f3ae4efe67aa907f82ed99d46252d20b7a72645cefc36aab2ddf",
+        "restart_flow_00159.csv": "3b32bd2f704c613fa0cfe76b7bfb23d42b0533ad128ca8a54f7895dc18f3b2e5",
+        "flow_00150.vtk": "99bed25ee81991833b0fe0d461c9830ce6ffdc45c20660fc361d40f15faa38f3",
+        "restart_flow_00050.csv": "173abfbec9988c2c652711b523268f9ee8b0f19849d407211861bc425e12feba",
+        "flow_00160.vtk": "59d042167ec4b76db673aa068a49d8e6208892ad6ed31c34d220785603d49b5a",
+        "restart_flow_00100.csv": "0830a99adc27b70f9035571f8886fb3aeae20266488dafb10697c6ab51a0efbb",
+        "restart_flow_00149.csv": "d962ac73368f5afbd4e942ff6804f8bcb61982bbd039f7706c0b43f06af5fd1b",
+        "history_00002.csv": "5123533c9e8d73611a2a037765688e143771e8d76c99a630637d627910b510d8",
+        "restart_flow_00099.csv": "2dde1359967c84385b8437858a58e4f231ca393750802646bb81e7fd83c8dc00",
+        "restart_flow_00160.csv": "a6c42665c861c0318df4f67962ec6391ad92f185ce04abd55d9ab9d5feb7f8c1",
+        "flow_00050.vtk": "2d86e51b1a2fd68e909aee1fc8ac9fe8fe30fc2b4a551ccd98f401cc4e2e4782",
+        "restart_flow_00049.csv": "4244d79418a44157cec1ec27e1905ad6a5e07d65a97271807755a9a235ec0d8c"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "front",
+      "gust": false,
+      "dtstar": 0.05,
+      "endstar": 8.0,
+      "max_inner": 50,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000468789013732834,
+      "parent_sha256": {
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "023f655265177ea42ef156eeb4416803a8bcdd88ee34a31ae1a934cc10452bde"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "04da2173063586e2f914a877aa9e6e738fa76cb2fa1768179d54c4af0a2b4088"
+    },
+    "published_config": "configs/control_front_dt0.05.cfg"
+  },
+  "gust_front_dt0.05": {
+    "execution": {
+      "inputs": {
+        "config.cfg": "21b711cefb0a1b70ebf3e6ca8d97762025ef8855cc6ccb35b3bef5d5367f31cc",
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+        "seed_flow_00000.csv": "0a71ca5e9b968c65fa9497f4aae0d8f5181dde6b28b04de4c9b88d2ab562e95e",
+        "seed_flow_00001.csv": "0a71ca5e9b968c65fa9497f4aae0d8f5181dde6b28b04de4c9b88d2ab562e95e"
+      },
+      "solver_sha256": "118b4262d2295d4975e0c51d69938179ec4f277cdfd1564a1c1200c916b59497",
+      "outputs": {
+        "restart_flow_00150.csv": "5b66412bde64e3af5aac396debc2b51a959d2f586d8e3cb56cccae38abe84aea",
+        "flow_00100.vtk": "5f1f9b3bed8f6db1d66c8c883481b8de6cf9a44a7aa1c872f7bc09c6dcafdaf5",
+        "restart_flow_00159.csv": "ad0925bf6b6960c66ad6407de09711fe2535fa2c17f3ed260497d5cd155d7b23",
+        "flow_00150.vtk": "386e7b3cbb2d4fd4889136287f229776aea77a69847dc07fe70454e6b552c547",
+        "restart_flow_00050.csv": "32d415a00a0d3a0c003ff6eb650409ba958a6fbe02470f057b8d43323957479a",
+        "flow_00160.vtk": "cfd0588179ae5b4e12572d00bbb3a011b1464a182ca3849ccd13335fe45414f1",
+        "restart_flow_00100.csv": "e9eb1bbca66693b031a9292d3f5b1478e74c25337b409d73a94058b2b3bffc99",
+        "restart_flow_00149.csv": "8fd7fc25a0053ed3aed2ced3a778ec77df3436175606339842057e8bc9a90e5d",
+        "history_00002.csv": "f2ff470d83cb18c3ac6ae462200241ca6cc55fea6e6e85d84e9976df011fbd83",
+        "restart_flow_00099.csv": "518443d040ab7eb5c3f7951b00d38641e86ed79d119ac3e1ccabb8b1df4a0b7f",
+        "restart_flow_00160.csv": "89a29a78c1c49ba510ccd52b0cdaab51cff2e2c7c98ef1ca13de7e784f7480d8",
+        "flow_00050.vtk": "3a094e4c5946482567d97bfa41f8b2a06ef814201c3f0cc2f6cb3052369bcdfd",
+        "restart_flow_00049.csv": "f2e7bc8958811eb0a091ca7c80e92f56eb2f7756e1fbe692d5eeb70d9050563c"
+      }
+    },
+    "metadata": {
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "shape": "front",
+      "gust": true,
+      "dtstar": 0.05,
+      "endstar": 8.0,
+      "max_inner": 50,
+      "dimensional_seed": true,
+      "physical_dt_s": 0.000468789013732834,
+      "parent_sha256": {
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae",
+        "config.cfg": "5f71079710f5acdcbd2f6f4fc2e81fc27bddfc135f37ed974767d1d8f06be082",
+        "restart_flow.csv": "023f655265177ea42ef156eeb4416803a8bcdd88ee34a31ae1a934cc10452bde"
+      },
+      "gust_parameters": {
+        "profile": "one_minus_cosine",
+        "direction": "positive wing-coordinate y",
+        "amplitude_over_U": 0.1,
+        "full_length_over_c": 5.0,
+        "begin_time_U_over_c": 2.0,
+        "proposed_dt_U_over_c": 0.02,
+        "assumption": "Exploratory profile, not a measured gust or certification condition",
+        "solver_status": "Physical input profile prepared only; unsteady SU2 configuration and nondimensionalization require verification"
+      },
+      "solver_gust_propagation_speed_m_s": 15.959039063429763,
+      "preparation_fingerprint": "21b711cefb0a1b70ebf3e6ca8d97762025ef8855cc6ccb35b3bef5d5367f31cc"
+    },
+    "published_config": "configs/gust_front_dt0.05.cfg"
+  }
+}
