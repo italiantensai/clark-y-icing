@@ -1,0 +1,17 @@
+name = "ClarkYIcing"
+uuid = "ab9c55ab-5396-4f6b-90c1-d17c7afae53f"
+version = "0.1.0"
+
+[deps]
+DelimitedFiles = "8bb1440f-4735-579b-a4ab-409b98df4dab"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+
+[compat]
+julia = "~1.13.0"
+DelimitedFiles = "1.9"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

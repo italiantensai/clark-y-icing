@@ -1,0 +1,292 @@
+{
+  "clean": {
+    "status": "pilot checks NOT passed; do not use as a converged comparison",
+    "pilot_checks_passed": false,
+    "iterations": 5000,
+    "cl_total_SU2": 0.8307554824,
+    "cd_total_SU2": 0.02043589343,
+    "cl_pressure_polygon": 0.8298198185861642,
+    "cd_pressure_polygon": 0.009979522245403008,
+    "cl_range_last_100": 6.931679999999663e-05,
+    "cd_range_last_100": 9.960390000000874e-06,
+    "maximum_wall_yplus": 1.055107,
+    "residuals": {
+      "rms[P]": -8.728834651,
+      "rms[U]": -7.824270437,
+      "rms[V]": -8.127287351,
+      "rms[nu]": -13.61076174
+    },
+    "output_coordinate_type": "float64",
+    "maximum_surface_mapping_distance_m": 4.957306786697661e-08,
+    "surface_mapping_tolerance_m": 5.125436566771653e-08,
+    "execution_receipt_present": false,
+    "mesh": {
+      "center_x_c": null,
+      "halfwidth_arc_c": 0.0,
+      "peak_normal_height_c": 0.0,
+      "base_area_c2": 0.08097243042329441,
+      "added_area_c2": 0.0,
+      "source_sha256": "bd1822f02d71bf66357774ec58279ff26f75f911414cded2fb34cafd15935f13",
+      "nodes": 38204,
+      "elements": 64668,
+      "chord_m": 0.1502,
+      "reynolds": 157688.76624657534,
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "status": "prepared; not a validation result",
+      "min_sicn": 0.019791503721076725
+    },
+    "input_sha256": {
+      "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+      "mesh.su2": "4b9a8ca0e2110cd55fa8ff6c47249ae2576d07d7ad799025ef24e21533fd09c7"
+    }
+  },
+  "leading": {
+    "status": "pilot checks NOT passed; do not use as a converged comparison",
+    "pilot_checks_passed": false,
+    "iterations": 5000,
+    "cl_total_SU2": 0.7875383171,
+    "cd_total_SU2": 0.02902841508,
+    "cl_pressure_polygon": 0.7867660825317774,
+    "cd_pressure_polygon": 0.0214485569415376,
+    "cl_range_last_100": 0.00016607730000006704,
+    "cd_range_last_100": 1.8165239999999583e-05,
+    "maximum_wall_yplus": 1.324572,
+    "residuals": {
+      "rms[P]": -8.944349528,
+      "rms[U]": -7.736595252,
+      "rms[V]": -8.095741333,
+      "rms[nu]": -13.12018301
+    },
+    "output_coordinate_type": "float64",
+    "maximum_surface_mapping_distance_m": 4.957306786697661e-08,
+    "surface_mapping_tolerance_m": 5.125436566771653e-08,
+    "execution_receipt_present": false,
+    "mesh": {
+      "center_x_c": 0.02,
+      "halfwidth_arc_c": 0.025,
+      "peak_normal_height_c": 0.008524770564141441,
+      "base_area_c2": 0.0809724911298405,
+      "added_area_c2": 0.00019999999999999185,
+      "source_sha256": "bd1822f02d71bf66357774ec58279ff26f75f911414cded2fb34cafd15935f13",
+      "nodes": 38549,
+      "elements": 65154,
+      "chord_m": 0.1502,
+      "reynolds": 157688.76624657534,
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "status": "prepared; not a validation result",
+      "min_sicn": 0.01978920612792082
+    },
+    "input_sha256": {
+      "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+      "mesh.su2": "6d7858c3650b856e733d6584033689e4b076b43d2546a1309dc1786cce992fad"
+    }
+  },
+  "front": {
+    "status": "pilot checks NOT passed; do not use as a converged comparison",
+    "pilot_checks_passed": false,
+    "iterations": 5000,
+    "cl_total_SU2": 0.7539421696,
+    "cd_total_SU2": 0.03357270683,
+    "cl_pressure_polygon": 0.7529231084359838,
+    "cd_pressure_polygon": 0.02675395520965186,
+    "cl_range_last_100": 6.211049999993445e-05,
+    "cd_range_last_100": 1.0501079999995777e-05,
+    "maximum_wall_yplus": 1.221472,
+    "residuals": {
+      "rms[P]": -8.952073682,
+      "rms[U]": -7.926732718,
+      "rms[V]": -8.242527029,
+      "rms[nu]": -13.31587023
+    },
+    "output_coordinate_type": "float64",
+    "maximum_surface_mapping_distance_m": 4.9875702856645025e-08,
+    "surface_mapping_tolerance_m": 5.125436566771653e-08,
+    "execution_receipt_present": true,
+    "mesh": {
+      "center_x_c": 0.1,
+      "halfwidth_arc_c": 0.025,
+      "peak_normal_height_c": 0.008690894370199707,
+      "base_area_c2": 0.08097248679484008,
+      "added_area_c2": 0.00019999999999999185,
+      "source_sha256": "bd1822f02d71bf66357774ec58279ff26f75f911414cded2fb34cafd15935f13",
+      "nodes": 38395,
+      "elements": 64860,
+      "chord_m": 0.1502,
+      "reynolds": 157688.76624657534,
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "status": "prepared; not a validation result",
+      "preparation_fingerprint": "31438d9db251a19529d4c3bf8ea7b09d7a207c6011ee9e91478602c89d83be17",
+      "prepared_input_hashes": {
+        "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+        "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae"
+      },
+      "min_sicn": 0.019782349450032943
+    },
+    "input_sha256": {
+      "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+      "mesh.su2": "5307657d7c3bfe0403d63099072b07c67693763a4b9b2d2eb5d633aa1915e5ae"
+    }
+  },
+  "middle": {
+    "status": "pilot checks NOT passed; do not use as a converged comparison",
+    "pilot_checks_passed": false,
+    "iterations": 5000,
+    "cl_total_SU2": 0.7615987949,
+    "cd_total_SU2": 0.03064396695,
+    "cl_pressure_polygon": 0.7602854200271578,
+    "cd_pressure_polygon": 0.022515885480607692,
+    "cl_range_last_100": 6.421579999993376e-05,
+    "cd_range_last_100": 5.85997000000088e-06,
+    "maximum_wall_yplus": 1.020942,
+    "residuals": {
+      "rms[P]": -8.701351464,
+      "rms[U]": -8.033016682,
+      "rms[V]": -8.207974812,
+      "rms[nu]": -13.2018326
+    },
+    "output_coordinate_type": "float64",
+    "maximum_surface_mapping_distance_m": 4.957306786697661e-08,
+    "surface_mapping_tolerance_m": 5.125436566771653e-08,
+    "execution_receipt_present": true,
+    "mesh": {
+      "center_x_c": 0.3,
+      "halfwidth_arc_c": 0.025,
+      "peak_normal_height_c": 0.008737869091845717,
+      "base_area_c2": 0.08097245871550139,
+      "added_area_c2": 0.00020000000000000573,
+      "source_sha256": "bd1822f02d71bf66357774ec58279ff26f75f911414cded2fb34cafd15935f13",
+      "nodes": 38528,
+      "elements": 65126,
+      "chord_m": 0.1502,
+      "reynolds": 157688.76624657534,
+      "settings": {
+        "chord_m": 0.1502,
+        "experimental_span_m": 0.0697,
+        "density_kg_m3": 1.196,
+        "temperature_K": 295.05,
+        "speed_m_s": 16.02,
+        "high_speed_m_s": 24.39,
+        "viscosity_Pa_s": 1.825e-05,
+        "viscosity_basis": "Assumed constant near 22 degrees C; not measured",
+        "alpha_deg": 5.0,
+        "ice_added_area_c2": 0.0002,
+        "ice_halfwidth_arc_c": 0.025,
+        "farfield_radius_c": 20.0,
+        "solver_iterations": 5000,
+        "pressure_stop_log10": -10.5,
+        "mesh": {
+          "wall_size_c": 4e-05,
+          "layer_thickness_c": 0.002,
+          "layer_ratio": 1.18,
+          "surface_size_c": 0.004,
+          "front_size_c": 0.002
+        },
+        "threads": 2,
+        "cases": {
+          "clean": null,
+          "leading": 0.02,
+          "front": 0.1,
+          "middle": 0.3
+        }
+      },
+      "status": "prepared; not a validation result",
+      "preparation_fingerprint": "31438d9db251a19529d4c3bf8ea7b09d7a207c6011ee9e91478602c89d83be17",
+      "prepared_input_hashes": {
+        "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+        "mesh.su2": "c489280d58db8d67eae46e2053daa0f25493c3feb5a55e20afc0647dc7194900"
+      },
+      "min_sicn": 0.01978137555009543
+    },
+    "input_sha256": {
+      "config.cfg": "8bed15fb6fe26e19fabd86283520758b498d2be8ad2061da25141c2c97fae182",
+      "mesh.su2": "c489280d58db8d67eae46e2053daa0f25493c3feb5a55e20afc0647dc7194900"
+    }
+  }
+}

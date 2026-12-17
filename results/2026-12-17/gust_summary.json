@@ -1,0 +1,134 @@
+{
+  "clean": {
+    "pre_gust_max_abs_delta_CL": 0.0,
+    "peak_CL": 1.219235541,
+    "min_CL": 0.8314195934,
+    "peak_delta_CL": 0.38352562049999994,
+    "min_delta_CL": 0.0,
+    "peak_tU_c": 5.1000000000000005,
+    "final_delta_CL": 0.02026819880000008,
+    "control_CL_range": 0.005172918799999926,
+    "recovery_after_gust_tU_c": null,
+    "recovery_tolerance_CL": 0.007670512409999999,
+    "pressure_residual_range": [
+      -6.567593051,
+      -6.201348451
+    ],
+    "maximum_inner_iterations": 25,
+    "dtU_c": 0.1,
+    "inner_cap_hit_fraction": 1.0,
+    "pressure_target_met_fraction": 0.0,
+    "physical_gust_duration_s": 0.04705797116073994,
+    "status": "URANS pilot; time-step/inner-iteration and grid dependence need assessment"
+  },
+  "leading": {
+    "pre_gust_max_abs_delta_CL": 0.0,
+    "peak_CL": 1.177531312,
+    "min_CL": 0.7888406721,
+    "peak_delta_CL": 0.38341650669999994,
+    "min_delta_CL": -0.006098694800000026,
+    "peak_tU_c": 5.0,
+    "final_delta_CL": -0.00045051399999995745,
+    "control_CL_range": 0.005111199699999958,
+    "recovery_after_gust_tU_c": 1.180900812283264,
+    "recovery_tolerance_CL": 0.007668330133999999,
+    "pressure_residual_range": [
+      -6.461981723,
+      -6.056093741
+    ],
+    "maximum_inner_iterations": 25,
+    "dtU_c": 0.1,
+    "inner_cap_hit_fraction": 1.0,
+    "pressure_target_met_fraction": 0.0,
+    "physical_gust_duration_s": 0.04705797116073994,
+    "status": "URANS pilot; time-step/inner-iteration and grid dependence need assessment"
+  },
+  "front": {
+    "pre_gust_max_abs_delta_CL": 0.0,
+    "peak_CL": 1.134831483,
+    "min_CL": 0.7508254932,
+    "peak_delta_CL": 0.37896322429999996,
+    "min_delta_CL": -0.00573922019999995,
+    "peak_tU_c": 5.0,
+    "final_delta_CL": -0.0010827581999999225,
+    "control_CL_range": 0.005003424099999987,
+    "recovery_after_gust_tU_c": 1.180900812283264,
+    "recovery_tolerance_CL": 0.007579264485999999,
+    "pressure_residual_range": [
+      -6.224543863,
+      -6.004368848
+    ],
+    "maximum_inner_iterations": 25,
+    "dtU_c": 0.1,
+    "inner_cap_hit_fraction": 1.0,
+    "pressure_target_met_fraction": 0.0,
+    "physical_gust_duration_s": 0.04705797116073994,
+    "status": "URANS pilot; time-step/inner-iteration and grid dependence need assessment"
+  },
+  "middle": {
+    "pre_gust_max_abs_delta_CL": 0.0,
+    "peak_CL": 1.147547119,
+    "min_CL": 0.7620402257,
+    "peak_delta_CL": 0.38320817389999995,
+    "min_delta_CL": 0.0,
+    "peak_tU_c": 5.0,
+    "final_delta_CL": 0.012231105500000061,
+    "control_CL_range": 0.00260415210000009,
+    "recovery_after_gust_tU_c": null,
+    "recovery_tolerance_CL": 0.007664163477999999,
+    "pressure_residual_range": [
+      -6.039456214,
+      -5.941008521
+    ],
+    "maximum_inner_iterations": 25,
+    "dtU_c": 0.1,
+    "inner_cap_hit_fraction": 1.0,
+    "pressure_target_met_fraction": 0.0,
+    "physical_gust_duration_s": 0.04705797116073994,
+    "status": "URANS pilot; time-step/inner-iteration and grid dependence need assessment"
+  },
+  "aft": {
+    "pre_gust_max_abs_delta_CL": 0.0,
+    "peak_CL": 1.173194666,
+    "min_CL": 0.7857851617,
+    "peak_delta_CL": 0.3843610626999999,
+    "min_delta_CL": 0.0,
+    "peak_tU_c": 5.0,
+    "final_delta_CL": 0.022126713300000045,
+    "control_CL_range": 0.0035318769000000083,
+    "recovery_after_gust_tU_c": null,
+    "recovery_tolerance_CL": 0.007687221253999998,
+    "pressure_residual_range": [
+      -5.935245043,
+      -5.651290604
+    ],
+    "maximum_inner_iterations": 25,
+    "dtU_c": 0.1,
+    "inner_cap_hit_fraction": 1.0,
+    "pressure_target_met_fraction": 0.0,
+    "physical_gust_duration_s": 0.04705797116073994,
+    "status": "URANS pilot; time-step/inner-iteration and grid dependence need assessment"
+  },
+  "near_trailing": {
+    "pre_gust_max_abs_delta_CL": 0.0,
+    "peak_CL": 1.206636897,
+    "min_CL": 0.8141046624,
+    "peak_delta_CL": 0.3906856717000001,
+    "min_delta_CL": 0.0,
+    "peak_tU_c": 5.1000000000000005,
+    "final_delta_CL": 0.023247079500000045,
+    "control_CL_range": 0.002248895899999992,
+    "recovery_after_gust_tU_c": null,
+    "recovery_tolerance_CL": 0.007813713434000003,
+    "pressure_residual_range": [
+      -6.133561662,
+      -6.044900653
+    ],
+    "maximum_inner_iterations": 25,
+    "dtU_c": 0.1,
+    "inner_cap_hit_fraction": 1.0,
+    "pressure_target_met_fraction": 0.0,
+    "physical_gust_duration_s": 0.04705797116073994,
+    "status": "URANS pilot; time-step/inner-iteration and grid dependence need assessment"
+  }
+}
